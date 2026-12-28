@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-28",
+  "lastSpot": 41.65,
+  "lastChecked": "2026-12-28 10:45 (سلێمانی | V4.1 | Basis -0.24)",
+  "lastReportDate": "",
+  "lastWeeklyReportDate": "",
+  "scalpSignals": [],
+  "dailySignals": [],
+  "weeklySignals": [],
+  "prevArchive": [],
+  "newsCache": {
+    "fetchedAt": 1798443906574,
+    "events": [
+      {
+        "title": "FOMC Meeting Minutes",
+        "impact": "High",
+        "forecast": "-",
+        "previous": "-",
+        "ts": 1798657200000
+      }
+    ]
+  },
+  "marketData": {
+    "updatedAt": "2026-12-28 10:45",
+    "basis": -0.245,
+    "daily": {
+      "zones": [
+        {
+          "price": 42.82,
+          "low": 42.72,
+          "high": 42.92,
+          "label": "بەرگریی 1H (Swing)",
+          "role": "RESISTANCE"
+        },
+        {
+          "price": 42.34,
+          "low": 42.24,
+          "high": 42.44,
+          "label": "پاڵپشتیی 1H (Swing)",
+          "role": "RESISTANCE"
+        },
+        {
+          "price": 42.14,
+          "low": 42.04,
+          "high": 42.24,
+          "label": "PDL (بنکەی دوێنێ) (+5 بەهێزتر)",
+          "role": "RESISTANCE"
+        },
+        {
+          "price": 41.59,
+          "low": 41.49,
+          "high": 41.69,
+          "label": "پاڵپشتیی 1H (Swing) (+1 بەهێزتر)",
+          "role": "SUPPORT"
+        }
+      ],
+      "candles": {
+        "trendKu": "بەرەو خوارەوە ↘",
+        "trendCode": "BEARISH",
+        "rsi15": 49,
+        "atr1h": 0.4,
+        "c15m": {
+          "nameKu": "کاندڵی بێلایان",
+          "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
+          "bull": false,
+          "bear": false
+        },
+        "c1h": {
+          "nameKu": "شکاندنی تیژی خوارەوە (Breakdown)",
+          "simpleKu": "کاندڵەکە بە توندی بۆ خوارەوە شکێنراوە؛ فرۆشیاران دەسەڵاتی تەواویان گرتووە.",
+          "bull": false,
+          "bear": true
+        }
+      }
+    },
+    "weekly": {
+      "zones": [
+        {
+          "price": 43.05,
+          "low": 42.82,
+          "high": 43.28,
+          "label": "1D EMA20 (ناوەندی ٢٠ ڕۆژ) (+1 بەهێزتر)",
+          "role": "RESISTANCE"
+        },
+        {
+          "price": 42.5,
+          "low": 42.27,
+          "high": 42.73,
+          "label": "PWH (لووتکەی هەفتەی پێشوو)",
+          "role": "RESISTANCE"
+        },
+        {
+          "price": 41.14,
+          "low": 40.91,
+          "high": 41.37,
+          "label": "پاڵپشتیی ڕۆژانە (1D Swing)",
+          "role": "SUPPORT"
+        },
+        {
+          "price": 40.52,
+          "low": 40.29,
+          "high": 40.75,
+          "label": "PWL (بنکەی هەفتەی پێشوو)",
+          "role": "SUPPORT"
+        }
+      ],
+      "candles": {
+        "trendKu": "بەرەو خوارەوە ↘",
+        "trendCode": "BEARISH",
+        "rsi1d": 40,
+        "rsi4h": 55,
+        "atr1d": 1.29,
+        "c4h": {
+          "nameKu": "شکاندنی تیژی خوارەوە (Breakdown)",
+          "simpleKu": "کاندڵەکە بە توندی بۆ خوارەوە شکێنراوە؛ فرۆشیاران دەسەڵاتی تەواویان گرتووە.",
+          "bull": false,
+          "bear": true
+        },
+        "c1d": {
+          "nameKu": "پشتڕاستکردنەوەی سەوز",
+          "simpleKu": "لە خوارەوە نرخەکە ڕەتکرایەوە و گەڕایەوە سەرەوە؛ نیشانەی هێمنی بۆ ئەگەری بەرزبوونەوە.",
+          "bull": true,
+          "bear": false
+        }
+      }
+    },
+    "news": [
+      {
+        "title": "FOMC Meeting Minutes",
+        "impact": "High",
+        "forecast": "-",
+        "previous": "-",
+        "dateStr": "12-30",
+        "timeStr": "22:00",
+        "ts": 1798657200000
+      }
+    ]
+  }
+}
