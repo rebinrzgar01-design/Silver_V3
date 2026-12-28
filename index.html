@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilverTarget V4.1 — سیستەمی زیرەکی ٢٤ کاتژمێری زیو</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://s3.tradingview.com/tv.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, #0b1120 55%, #070b14 100%);
+      color: #f1f5f9;
+    }
+    .panel-card {
+      background-color: rgba(17, 25, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .gold-border {
+      border-color: rgba(245, 190, 70, 0.45);
+    }
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      #historySection { border: 2px solid #0f172a !important; background: #ffffff !important; color: #0f172a !important; box-shadow: none !important; }
+      #historySection * { color: #0f172a !important; border-color: #cbd5e1 !important; background: transparent !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen p-3 sm:p-5">
+  <div class="max-w-5xl mx-auto space-y-4">
+
+    <!-- Top Header -->
+    <header class="panel-card gold-border p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-base sm:text-xl font-extrabold text-amber-300">
+            SilverTarget <span class="px-2 py-0.5 text-[11px] rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 align-middle">V4.1</span>
+          </h1>
+          <span id="serverStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-950/90 text-emerald-300 border border-emerald-500/50">
+            سێرڤەری هەور: چاوەڕێی هاوکاتکردن...
+          </span>
+          <span id="newsStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-slate-300 border border-slate-700">
+            هەواڵی USD: ئاسایی
+          </span>
+        </div>
+        <p class="text-[11px] sm:text-xs text-slate-300">
+          چاودێریی ٢٤/٧ (GitHub Actions • بێ کریدت) • ٣ مۆتۆری جیاواز • هاوتاکردنی Basis و ATR • ڕیپلەیی تلیگرام و ئاماری ڕاستگۆ
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-2 bg-slate-950/90 border border-amber-500/35 rounded-xl px-3 py-1.5">
+          <div>
+            <div class="text-[10px] text-slate-400 leading-none">نرخی Spot</div>
+            <div id="liveSpotOzText" dir="ltr" class="text-sm font-extrabold text-amber-300 leading-tight">$--.--</div>
+          </div>
+          <div class="h-6 w-px bg-slate-700"></div>
+          <div>
+            <div class="text-[10px] text-slate-400 leading-none">نرخی کیلۆ</div>
+            <div id="liveSpotKgText" dir="ltr" class="text-xs font-bold text-slate-200 leading-tight">$--</div>
+          </div>
+        </div>
+
+        <button id="scanNowBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-600 text-white transition">
+          پشکنینی ئێستا
+        </button>
+        <button id="toggleTgSettingsBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-700 hover:bg-sky-600 text-white transition">
+          تیلیگرام
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Telegram Settings (Test / Fallback) -->
+    <section id="tgSettingsPanel" class="panel-card p-4 border border-sky-500/60 space-y-2.5 hidden no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xs sm:text-sm font-extrabold text-sky-300">ڕێکخستن و تاقیکردنەوەی بۆتی تیلیگرام</h2>
+        <span class="text-[11px] text-slate-400">بۆ ئاگادارکردنەوەی ٢٤/٧ لە Netlify، تۆکن و Chat ID لە Environment Variables دابنێ.</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <input id="tgTokenInput" type="text" dir="ltr" placeholder="Bot Token" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-sky-500" />
+        <input id="tgChatIdInput" type="text" dir="ltr" placeholder="Chat ID" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white outline-none focus:border-sky-500" />
+        <div class="flex gap-1.5">
+          <button id="autoFindChatIdBtn" type="button" class="flex-1 px-2.5 py-2 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white">دۆزینەوە</button>
+          <button id="saveTgBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-600 text-white">پاشەکەوت</button>
+          <button id="testTelegramBtn" type="button" class="px-3 py-2 rounded-lg text-xs font-bold bg-sky-700 hover:bg-sky-600 text-white">تاقیکردنەوە</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Separate V4 Engine Tabs -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 no-print">
+      <button id="tabScalpBtn" type="button" class="text-right py-3 px-4 rounded-xl border-2 transition"></button>
+      <button id="tabDailyBtn" type="button" class="text-right py-3 px-4 rounded-xl border-2 transition"></button>
+      <button id="tabWeeklyBtn" type="button" class="text-right py-3 px-4 rounded-xl border-2 transition"></button>
+    </div>
+
+    <!-- Active V4 Engine Card -->
+    <section id="engineSpecCard" class="panel-card p-4 sm:p-5 space-y-3 no-print">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="engineTitle" class="text-base sm:text-lg font-extrabold text-amber-300">--</h2>
+            <span id="engineTimeframeBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-cyan-300 border border-cyan-600/50">--</span>
+            <span id="sessionStateBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold">--</span>
+          </div>
+          <p id="engineDesc" class="text-xs text-slate-300 mt-1">--</p>
+        </div>
+
+        <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-700">
+          <button id="tp1Btn" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition">--</button>
+          <button id="tp2Btn" type="button" class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition">--</button>
+        </div>
+      </div>
+
+      <!-- Engine Rules Strip -->
+      <div id="engineRulesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]"></div>
+
+      <!-- Live Sample Target Preview -->
+      <div class="bg-slate-950/75 border border-slate-700/80 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="text-slate-300">
+          نموونەی ئامانجی ئەم ساتە لە نرخی ئێستادا:
+          <span id="previewBasisNote" class="text-slate-400 mr-1"></span>
+        </div>
+        <div dir="ltr" class="flex flex-wrap items-center gap-3 font-extrabold">
+          <span class="text-emerald-300">BUY TP: <span id="previewBuyTp">$--</span></span>
+          <span class="text-rose-300">SELL TP: <span id="previewSellTp">$--</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- V4.1 Dynamic Zones + Simple Candlestick Box (Daily & Weekly ONLY — hidden on Fast Scalp) -->
+    <section id="analysisExtrasSection" class="grid grid-cols-1 lg:grid-cols-2 gap-4 hidden no-print">
+      <!-- Dynamic Zones Box -->
+      <div class="panel-card p-4 space-y-2.5 border border-amber-500/35">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-2">
+          <h3 id="zonesBoxTitle" class="text-sm font-extrabold text-amber-300">زۆنە داینامیکەکان</h3>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-900 text-slate-300 border border-slate-700">خۆکار لە چارتەوە</span>
+        </div>
+        <div id="zonesListContainer" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- Simple Candlestick Analysis Box -->
+      <div class="panel-card p-4 space-y-2.5 border border-cyan-500/35">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-2">
+          <h3 id="candlesBoxTitle" class="text-sm font-extrabold text-cyan-300">کاندڵناسی بە سادەیی</h3>
+          <span id="candleTrendPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-amber-300 border border-slate-700">--</span>
+        </div>
+        <div id="candlesSummaryContainer" class="space-y-2.5 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- V4.1 Dynamic Economic News Box (Live from ForexFactory via Netlify) -->
+    <section id="dynamicNewsSection" class="panel-card p-4 space-y-2.5 border border-sky-500/35 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-2">
+        <div>
+          <h3 class="text-sm font-extrabold text-sky-300">هەواڵە ئابوورییەکانی ئەمریکا (USD) — داینامیک</h3>
+          <p class="text-[11px] text-slate-400">سەرچاوە: ڕۆژژمێری ئابووریی ForexFactory (کاتی سلێمانی) • هەواڵی High ±35 خولەک وەستانی کاتی چالاک دەکات</p>
+        </div>
+        <span id="newsCountBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-slate-300 border border-slate-700">0 هەواڵ</span>
+      </div>
+      <div id="dynamicNewsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+    </section>
+
+    <!-- Audit-Ready History Box -->
+    <section id="historySection" class="panel-card p-4 space-y-3 border border-cyan-500/40">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm sm:text-base font-extrabold text-cyan-300">مێژووی سیگناڵ و ئاماری ڕاستگۆی V4</h2>
+            <span id="historyDateTag" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-950 text-amber-300 border border-slate-700">--</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            سەرچاوەی سەرەکی: GitHub Actions (data/journal.json) (هەر سیگناڵێک تەنها لە دوای شیکاریی تەواوی مۆتۆرەکانەوە تۆمار دەکرێت).
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 no-print">
+          <button id="scopeSelectedBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-700 text-white">تەنها ئەم بەشە</button>
+          <button id="scopeAllBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">هەموو بەشەکان</button>
+          <button id="exportPdfBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white">چاپ / PDF</button>
+          <button id="clearTodayHistoryBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-rose-900/70 text-slate-300">سفرکردنەوە</button>
+        </div>
+      </div>
+
+      <!-- 5 KPI Boxes: Total | Hit | Cancelled | Pending | Closed Win Rate -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+        <div class="bg-slate-950/80 border border-slate-700/80 rounded-xl p-2.5">
+          <div class="text-slate-400 text-[11px]">کۆی گشتی</div>
+          <div id="histTotalCount" class="text-lg font-extrabold text-white mt-0.5">0</div>
+        </div>
+        <div class="bg-emerald-950/35 border border-emerald-600/50 rounded-xl p-2.5">
+          <div class="text-emerald-300 text-[11px]">سەرکەوتوو (✓)</div>
+          <div id="histHitCount" class="text-lg font-extrabold text-emerald-400 mt-0.5">0</div>
+        </div>
+        <div class="bg-rose-950/35 border border-rose-600/50 rounded-xl p-2.5">
+          <div class="text-rose-300 text-[11px]">هەڵوەشاوە (✗)</div>
+          <div id="histCancelCount" class="text-lg font-extrabold text-rose-400 mt-0.5">0</div>
+        </div>
+        <div class="bg-amber-950/30 border border-amber-600/45 rounded-xl p-2.5">
+          <div class="text-amber-300 text-[11px]">کراوە (⏳)</div>
+          <div id="histPendingCount" class="text-lg font-extrabold text-amber-300 mt-0.5">0</div>
+        </div>
+        <div class="bg-cyan-950/35 border border-cyan-500/50 rounded-xl p-2.5 col-span-2 sm:col-span-1">
+          <div class="text-cyan-300 text-[11px]">Win Rate (داخراوەکان)</div>
+          <div id="histWinRate" class="text-lg font-extrabold text-cyan-300 mt-0.5">0%</div>
+        </div>
+      </div>
+
+      <div id="historyListContainer" class="space-y-2 text-xs"></div>
+
+      <!-- Multi-day Archive Summary -->
+      <div id="prevArchiveBox" class="hidden bg-slate-950/80 border border-slate-700/80 rounded-xl p-3 text-[11px] text-slate-300 space-y-1">
+        <div class="font-bold text-amber-300">ئاماری ڕۆژانی پێشوو (بەڵگەی کەڵەکەبووی Track Record):</div>
+        <div id="prevArchiveSummary" class="leading-relaxed">--</div>
+      </div>
+    </section>
+
+    <!-- Live TradingView Chart -->
+    <section class="panel-card p-4 space-y-3 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-extrabold text-amber-300">چارتی ڕاستەوخۆی زیو (OANDA:XAGUSD)</h2>
+        <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-700">
+          <button type="button" data-tv-tf="15" class="tv-tf-btn px-3 py-1 rounded-lg text-xs font-bold transition">15m</button>
+          <button type="button" data-tv-tf="60" class="tv-tf-btn px-3 py-1 rounded-lg text-xs font-bold transition">1H</button>
+          <button type="button" data-tv-tf="240" class="tv-tf-btn px-3 py-1 rounded-lg text-xs font-bold transition">4H</button>
+          <button type="button" data-tv-tf="D" class="tv-tf-btn px-3 py-1 rounded-lg text-xs font-bold transition">1D</button>
+        </div>
+      </div>
+      <div class="relative h-[360px] w-full rounded-xl overflow-hidden border border-slate-700 bg-slate-950">
+        <div id="tvChartContainer" class="w-full h-full"></div>
+        <div id="tvFallbackMsg" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-slate-950/95">
+          <div class="text-amber-300 font-bold text-sm">چارتی TradingView لێرە نەکرایەوە</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Commercial Disclaimer -->
+    <footer class="text-center text-[11px] text-slate-400 pb-4 no-print">
+      تێبینی: ئەم پلاتفۆرمە داتای ڕاستەقینەی سیستەمی V4 و مێژووی داخراوی سیگناڵەکان پیشان دەدات و هیچ گەرەنتییەکی قازانجی داهاتوو ناگرێتەوە.
+    </footer>
+
+    <div id="toastBox" class="fixed bottom-4 left-4 bg-slate-900 border border-amber-500 text-slate-100 px-4 py-2 rounded-xl shadow-2xl text-xs font-bold hidden z-50 no-print"></div>
+  </div>
+
+  <script>
+    const KG_FACTOR = 32.1507;
+
+    let activeMode = 'SCALP'; // 'SCALP' | 'DAILY' | 'WEEKLY'
+    let tpLevel = 1;
+    let historyScope = 'SELECTED'; // 'SELECTED' | 'ALL'
+    let cloudState = null;
+    let currentSpot = 41.80;
+    let currentTvTf = '15';
+
+    const ENGINE_META = {
+      SCALP: {
+        listKey: 'scalpSignals',
+        tabTitle: '⚡️ خێرای سلێمانی',
+        tabSub: 'بێ زۆن • $5–$10/kg',
+        activeCls: 'bg-emerald-900/50 border-emerald-400 text-white',
+        title: 'مۆتۆری خێرای سلێمانی (بێ زۆن)',
+        tfBadge: '15m Entry + 1H Trend',
+        tvTf: '15',
+        desc: 'تەنها لەسەر جووڵەی ڕاستەقینەی نرخ (Liquidity Sweep و Momentum Breakdown/Breakout) کار دەکات، بەبێ هیچ زۆنێکی جێگیر.',
+        tp1: { oz: 0.16, lbl: '+$5/kg ($0.16)' },
+        tp2: { oz: 0.31, lbl: '+$10/kg ($0.31)' },
+        rules: [
+          { label: 'ستراتیژی', value: 'Liquidity Sweep + Momentum' },
+          { label: 'کاتی چالاک', value: '08:00 – 23:00 (سلێمانی)' },
+          { label: 'ستۆپ و فلتەر', value: 'ATR(15m) + فلتەری هەواڵی USD' },
+          { label: 'هەڵوەشانەوە', value: 'داخستنی کاندڵی 15m' }
+        ]
+      },
+      DAILY: {
+        listKey: 'dailySignals',
+        tabTitle: '📅 ڕۆژانە',
+        tabSub: '4H/1H/15m • $21–$29/kg',
+        activeCls: 'bg-amber-900/45 border-amber-400 text-white',
+        title: 'مۆتۆری ڕۆژانە (Dynamic Pivots)',
+        tfBadge: '4H Trend • 1H Zone • 15m Trigger',
+        tvTf: '60',
+        desc: 'ڕەوتی 4H دەپشکنێت و خۆکارانە Daily Pivots و Swing Levels دروست دەکات؛ بە RSIی دەرپەڕیودا ناچێتە ژوورەوە.',
+        tp1: { oz: 0.65, lbl: '+$21/kg ($0.65)' },
+        tp2: { oz: 0.90, lbl: '+$29/kg ($0.90)' },
+        rules: [
+          { label: 'زۆنەکان', value: 'PDH / PDL / PP / 1H Swings' },
+          { label: 'ڕێکخستنی نرخ', value: 'Basis-aligned Spot' },
+          { label: 'ستۆپ و R:R', value: 'ATR(1H) • لانیکەم ~1:1.5' },
+          { label: 'هەڵوەشانەوە', value: 'داخستنی کاندڵی 1H' }
+        ]
+      },
+      WEEKLY: {
+        listKey: 'weeklySignals',
+        tabTitle: '🗓 هەفتانە',
+        tabSub: '1D/4H • $45–$75/kg',
+        activeCls: 'bg-cyan-900/45 border-cyan-400 text-white',
+        title: 'مۆتۆری هەفتانە (بێ ژاوەژاوی 15m)',
+        tfBadge: '1D + 4H ONLY',
+        tvTf: '240',
+        desc: 'کاندڵی 15m بە تەواوی پشتگوێ دەخات؛ تەنها لەسەر EMA20/50ی ڕۆژانە، سنوورەکانی هەفتەی پێشوو (PWH/PWL) و کاندڵی 4H بڕیار دەدات.',
+        tp1: { oz: 1.40, lbl: '+$45/kg ($1.40)' },
+        tp2: { oz: 2.35, lbl: '+$75/kg ($2.35)' },
+        rules: [
+          { label: 'پێکهاتە', value: '1D EMA20/50 + PWH/PWL' },
+          { label: 'ژاوەژاوی 15m', value: 'بە تەواوی لابراوە' },
+          { label: 'ستۆپ', value: 'ATR(1D) + RSI(1D/4H)' },
+          { label: 'هەڵوەشانەوە', value: 'داخستنی کاندڵی 4H' }
+        ]
+      }
+    };
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+    }
+
+    function getBaghdadNow() {
+      return new Date(Date.now() + 3 * 3600 * 1000);
+    }
+
+    function getTodayStr() {
+      return getBaghdadNow().toISOString().slice(0, 10);
+    }
+
+    function isScalpSessionOpen() {
+      const now = getBaghdadNow();
+      const day = now.getUTCDay();
+      const hr = now.getUTCHours();
+      return day !== 0 && day !== 6 && hr >= 8 && hr < 23;
+    }
+
+    function calcStats(list) {
+      const total = list.length;
+      const hits = list.filter(x => x.status === 'HIT').length;
+      const cancelled = list.filter(x => x.status === 'CANCELLED').length;
+      const pending = total - hits - cancelled;
+      const closed = hits + cancelled;
+      const winRate = closed > 0 ? Math.round((hits / closed) * 100) : 0;
+      return { total, hits, cancelled, pending, closed, winRate };
+    }
+
+    function formatGroupLabel(key) {
+      if (key === 'scalpSignals') return 'خێرای سلێمانی';
+      if (key === 'dailySignals') return 'ڕۆژانە';
+      return 'هەفتانە';
+    }
+
+    function renderTabs() {
+      const inactive = 'bg-slate-900/75 border-slate-700/80 text-slate-300 hover:bg-slate-800';
+      const map = [
+        ['tabScalpBtn', 'SCALP'],
+        ['tabDailyBtn', 'DAILY'],
+        ['tabWeeklyBtn', 'WEEKLY']
+      ];
+      for (const [id, key] of map) {
+        const meta = ENGINE_META[key];
+        const el = document.getElementById(id);
+        el.className = `text-right py-3 px-4 rounded-xl border-2 transition ${activeMode === key ? meta.activeCls : inactive}`;
+        el.innerHTML = `<div class="text-sm font-extrabold">${meta.tabTitle}</div><div class="text-[11px] opacity-85 mt-0.5">${meta.tabSub}</div>`;
+      }
+    }
+
+    function renderEngineCard() {
+      const meta = ENGINE_META[activeMode];
+      const tp = tpLevel === 2 ? meta.tp2 : meta.tp1;
+
+      document.getElementById('engineTitle').textContent = meta.title;
+      document.getElementById('engineTimeframeBadge').textContent = meta.tfBadge;
+      document.getElementById('engineDesc').textContent = meta.desc;
+
+      const sessBadge = document.getElementById('sessionStateBadge');
+      if (activeMode === 'SCALP') {
+        const open = isScalpSessionOpen();
+        sessBadge.classList.remove('hidden');
+        sessBadge.className = open
+          ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-500/60'
+          : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-950 text-amber-300 border border-amber-500/60';
+        sessBadge.textContent = open ? 'کاتی چالاکە ✓ (08:00–23:00)' : 'دەرەوەی کاتی چالاک (08:00–23:00)';
+      } else {
+        sessBadge.classList.add('hidden');
+      }
+
+      document.getElementById('tp1Btn').textContent = meta.tp1.lbl;
+      document.getElementById('tp2Btn').textContent = meta.tp2.lbl;
+      document.getElementById('tp1Btn').className = tpLevel === 1
+        ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-700 text-white'
+        : 'px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-300 hover:bg-slate-800';
+      document.getElementById('tp2Btn').className = tpLevel === 2
+        ? 'px-3 py-1.5 rounded-lg text-[11px] font-bold bg-amber-600 text-white'
+        : 'px-3 py-1.5 rounded-lg text-[11px] font-bold text-slate-300 hover:bg-slate-800';
+
+      document.getElementById('engineRulesGrid').innerHTML = meta.rules.map(r => `
+        <div class="bg-slate-950/75 border border-slate-700/75 rounded-xl px-3 py-2">
+          <div class="text-slate-400 text-[10px]">${r.label}</div>
+          <div class="text-slate-100 font-bold mt-0.5">${r.value}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('liveSpotOzText').textContent = `$${currentSpot.toFixed(2)}`;
+      document.getElementById('liveSpotKgText').textContent = `$${Math.round(currentSpot * KG_FACTOR).toLocaleString()}`;
+      document.getElementById('previewBuyTp').textContent = `$${(currentSpot + tp.oz).toFixed(2)}`;
+      document.getElementById('previewSellTp').textContent = `$${(currentSpot - tp.oz).toFixed(2)}`;
+
+      const basisMatch = cloudState?.lastChecked?.match(/Basis\s+[+\-]?\d+\.\d+/);
+      document.getElementById('previewBasisNote').textContent = basisMatch ? `(${basisMatch[0]})` : '';
+    }
+
+    function renderHistory() {
+      const st = cloudState || { date: getTodayStr(), scalpSignals: [], dailySignals: [], weeklySignals: [], prevArchive: [] };
+      document.getElementById('historyDateTag').textContent = `بەروار: ${st.date || getTodayStr()}`;
+
+      let list = [];
+      if (historyScope === 'ALL') {
+        list = [
+          ...(st.scalpSignals || []).map(s => ({ ...s, _group: 'scalpSignals' })),
+          ...(st.dailySignals || []).map(s => ({ ...s, _group: 'dailySignals' })),
+          ...(st.weeklySignals || []).map(s => ({ ...s, _group: 'weeklySignals' }))
+        ].sort((a, b) => (b.id || 0) - (a.id || 0));
+      } else {
+        const key = ENGINE_META[activeMode].listKey;
+        list = (st[key] || []).map(s => ({ ...s, _group: key }));
+      }
+
+      const stats = calcStats(list);
+      document.getElementById('histTotalCount').textContent = stats.total;
+      document.getElementById('histHitCount').textContent = stats.hits;
+      document.getElementById('histCancelCount').textContent = stats.cancelled;
+      document.getElementById('histPendingCount').textContent = stats.pending;
+      document.getElementById('histWinRate').textContent = `${stats.winRate}%`;
+
+      const container = document.getElementById('historyListContainer');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="bg-slate-950/60 border border-slate-700/80 rounded-xl p-4 text-center text-slate-400">
+          هێشتا هیچ سیگناڵێک بۆ ئەمڕۆ لەم بەشەدا تۆمار نەکراوە. سێرڤەری V4 هەر ٣ خولەک جارێک بە شێوەی خۆکار بازاڕ دەپشکنێت.
+        </div>`;
+      } else {
+        container.innerHTML = list.map(sig => {
+          const isHit = sig.status === 'HIT';
+          const isCancelled = sig.status === 'CANCELLED';
+          const isBuy = sig.side === 'BUY';
+          const entryKg = Math.round(sig.entry * KG_FACTOR).toLocaleString();
+          const targetKg = Math.round(sig.target * KG_FACTOR).toLocaleString();
+          const stopTxt = sig.stopPrice ? `$${Number(sig.stopPrice).toFixed(2)}` : '--';
+
+          const statusBadge = isHit
+            ? `<span class="px-2.5 py-1 rounded-full font-extrabold bg-emerald-950 text-emerald-300 border border-emerald-500/70">پێکرا ✓ ($${Number(sig.hitPrice || sig.target).toFixed(2)} - ${sig.hitTime || ''})</span>`
+            : isCancelled
+              ? `<span class="px-2.5 py-1 rounded-full font-extrabold bg-rose-950 text-rose-300 border border-rose-500/70">هەڵوەشایەوە ✗ ($${Number(sig.cancelPrice || sig.stopPrice || 0).toFixed(2)} - ${sig.cancelTime || ''})</span>`
+              : `<span class="px-2.5 py-1 rounded-full font-bold bg-amber-950 text-amber-300 border border-amber-500/60">کراوەیە ⏳</span>`;
+
+          return `
+            <div class="bg-slate-950/85 border ${isHit ? 'border-emerald-500/60' : (isCancelled ? 'border-rose-500/60' : 'border-slate-700/80')} rounded-xl p-3 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-200 font-bold">${formatGroupLabel(sig._group)}</span>
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 font-bold">${sig.time || '--'}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg font-extrabold ${isBuy ? 'bg-emerald-950 text-emerald-300 border border-emerald-600/50' : 'bg-rose-950 text-rose-300 border border-rose-600/50'}">${isBuy ? 'کڕین BUY' : 'فرۆشتن SELL'} (${sig.pct}%)</span>
+                  ${sig.telegramMessageId ? `<span class="px-2 py-0.5 rounded-lg bg-sky-950/70 text-sky-300 border border-sky-600/40 text-[10px]">ڕیپلەیی تیلیگرام ✓</span>` : ''}
+                </div>
+                <div>${statusBadge}</div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="bg-slate-900/90 border border-slate-700/70 rounded-lg px-3 py-2 flex items-center justify-between">
+                  <span class="text-slate-400">داغڵبوون</span>
+                  <span dir="ltr" class="font-extrabold text-white">$${Number(sig.entry).toFixed(2)} <span class="text-[10px] font-normal text-slate-400">($${entryKg}/kg)</span></span>
+                </div>
+                <div class="bg-slate-900/90 border ${isHit ? 'border-emerald-600/60' : 'border-amber-600/45'} rounded-lg px-3 py-2 flex items-center justify-between">
+                  <span class="text-amber-300">تارگێت (<span dir="ltr">${sig.profitLabel || ''}</span>)</span>
+                  <span dir="ltr" class="font-extrabold text-amber-300">$${Number(sig.target).toFixed(2)} <span class="text-[10px] font-normal text-slate-400">($${targetKg}/kg)</span></span>
+                </div>
+                <div class="bg-slate-900/90 border border-rose-900/60 rounded-lg px-3 py-2 flex items-center justify-between">
+                  <span class="text-rose-300">هەڵوەشانەوە</span>
+                  <span dir="ltr" class="font-extrabold text-rose-300">${stopTxt}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Multi-day Archive Summary
+      const archive = st.prevArchive || [];
+      const archBox = document.getElementById('prevArchiveBox');
+      if (archive.length > 0) {
+        const allPrev = archive.flatMap(d => [
+          ...(d.scalpSignals || []),
+          ...(d.dailySignals || []),
+          ...(d.weeklySignals || [])
+        ]);
+        const pStats = calcStats(allPrev);
+        archBox.classList.remove('hidden');
+        document.getElementById('prevArchiveSummary').innerHTML =
+          `کۆی <b>${archive.length}</b> ڕۆژی پێشوو: <b>${pStats.total}</b> سیگناڵ | ✓ پێکرا: <b>${pStats.hits}</b> | ✗ هەڵوەشاوە: <b>${pStats.cancelled}</b> | ⏳ کراوە: <b>${pStats.pending}</b> | <b class="text-cyan-300">Win Rate: ${pStats.winRate}%</b>`;
+      } else {
+        archBox.classList.add('hidden');
+      }
+    }
+
+    function updateHeaderStatus() {
+      const checked = cloudState?.lastChecked || '';
+      const serverPill = document.getElementById('serverStatusPill');
+      const newsPill = document.getElementById('newsStatusPill');
+
+      if (cloudState && cloudState.date) {
+        serverPill.textContent = `سێرڤەر چالاکە • ${checked}`;
+        serverPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-950/90 text-emerald-300 border border-emerald-500/50';
+      } else {
+        serverPill.textContent = 'سێرڤەر: پەیوەندیی لۆکاڵی / ئامادەیە';
+      }
+
+      if (checked.includes('هەواڵی USD')) {
+        newsPill.textContent = '⚠️ هەواڵی USD: وەستانی کاتی (±35 خولەک)';
+        newsPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-500/60';
+      } else {
+        newsPill.textContent = 'هەواڵی USD: ئاسایی';
+        newsPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-slate-300 border border-slate-700';
+      }
+    }
+
+    function renderMarketExtras() {
+      const md = cloudState?.marketData;
+      const extrasSec = document.getElementById('analysisExtrasSection');
+
+      // 1 & 2: Dynamic Zones + Simple Candles (DAILY & WEEKLY ONLY; Fast Scalp stays zone-free!)
+      if (activeMode === 'SCALP') {
+        extrasSec.classList.add('hidden');
+      } else {
+        extrasSec.classList.remove('hidden');
+        const isDaily = activeMode === 'DAILY';
+        const data = isDaily ? md?.daily : md?.weekly;
+        document.getElementById('zonesBoxTitle').textContent = isDaily
+          ? 'زۆنە داینامیکەکانی ڕۆژانە (Pivots + 1H Swings)'
+          : 'زۆنە داینامیکەکانی هەفتانە (PWH/PWL + 1D EMA)';
+        document.getElementById('candlesBoxTitle').textContent = isDaily
+          ? 'کاندڵناسیی ڕۆژانە بە سادەیی (15m / 1H)'
+          : 'کاندڵناسیی هەفتانە بە سادەیی (4H / 1D)';
+
+        const zonesEl = document.getElementById('zonesListContainer');
+        const zones = (data?.zones || []).slice(0, 4);
+        if (zones.length === 0) {
+          zonesEl.innerHTML = `<div class="bg-slate-950/70 border border-slate-700/80 rounded-xl p-3 text-center text-slate-400">دوای یەکەم پشکنینی سێرڤەری V4.1، زۆنە داینامیکەکان خۆکارانە لێرە دەردەکەون.</div>`;
+        } else {
+          zonesEl.innerHTML = zones.map(z => {
+            const isRes = z.role === 'RESISTANCE';
+            const half = isDaily ? 0.10 : 0.25;
+            const low = Number(z.low != null ? z.low : (z.price - half));
+            const high = Number(z.high != null ? z.high : (z.price + half));
+            const lowKg = Math.round(low * KG_FACTOR).toLocaleString();
+            const highKg = Math.round(high * KG_FACTOR).toLocaleString();
+            const inZone = currentSpot >= low && currentSpot <= high;
+            const distText = inZone
+              ? 'ئێستا لەناو زۆندایە!'
+              : (currentSpot < low
+                ? `+$${(low - currentSpot).toFixed(2)} لە سەرەوەیە`
+                : `-$${(currentSpot - high).toFixed(2)} لە خوارەوەیە`);
+            return `
+              <div class="bg-slate-950/85 border${inZone ? '-2' : ''} ${isRes ? (inZone ? 'border-rose-400' : 'border-rose-700/50') : (inZone ? 'border-emerald-400' : 'border-emerald-700/50')} rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold ${isRes ? 'text-rose-300' : 'text-emerald-300'}">${z.label}</div>
+                  <div class="text-[10px] ${inZone ? 'text-amber-300 font-bold' : 'text-slate-400'}">${isRes ? 'بەرگری' : 'پاڵپشتی'} • ${distText}</div>
+                </div>
+                <div dir="ltr" class="text-left">
+                  <div class="font-extrabold text-white">$${low.toFixed(2)} – $${high.toFixed(2)}</div>
+                  <div class="text-[10px] text-slate-400">$${lowKg} – $${highKg}/kg</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const cInfo = data?.candles;
+        const trendPill = document.getElementById('candleTrendPill');
+        const cEl = document.getElementById('candlesSummaryContainer');
+        if (!cInfo) {
+          trendPill.textContent = 'چاوەڕێی داتا';
+          cEl.innerHTML = `<div class="bg-slate-950/70 border border-slate-700/80 rounded-xl p-3 text-center text-slate-400">دوای یەکەم پشکنینی سێرڤەری V4.1، شیکردنەوەی سادەی کاندڵەکان لێرە دەردەکەوێت.</div>`;
+        } else {
+          const isBull = cInfo.trendCode === 'BULLISH';
+          const isBear = cInfo.trendCode === 'BEARISH';
+          trendPill.className = isBull
+            ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-500/60'
+            : isBear
+              ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-500/60'
+              : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-amber-300 border border-slate-700';
+          trendPill.textContent = `${isDaily ? 'ڕەوتی 4H' : 'ڕەوتی 1D'}: ${cInfo.trendKu}`;
+
+          const card1 = isDaily
+            ? { tag: 'دوایین کاندڵی داخراوی 15m', item: cInfo.c15m }
+            : { tag: 'دوایین کاندڵی داخراوی 4H', item: cInfo.c4h };
+          const card2 = isDaily
+            ? { tag: 'دوایین کاندڵی داخراوی 1H', item: cInfo.c1h }
+            : { tag: 'دوایین کاندڵی داخراوی 1D', item: cInfo.c1d };
+
+          const metaRow = isDaily
+            ? `RSI(15m): <b class="text-white">${cInfo.rsi15}</b> &nbsp;|&nbsp; ATR(1H): <b class="text-white">$${cInfo.atr1h}</b>`
+            : `RSI(1D): <b class="text-white">${cInfo.rsi1d}</b> &nbsp;|&nbsp; RSI(4H): <b class="text-white">${cInfo.rsi4h}</b> &nbsp;|&nbsp; ATR(1D): <b class="text-white">$${cInfo.atr1d}</b>`;
+
+          cEl.innerHTML = [card1, card2].map(({ tag, item }) => {
+            const cls = item?.bull ? 'border-emerald-600/50 bg-emerald-950/20' : (item?.bear ? 'border-rose-600/50 bg-rose-950/20' : 'border-slate-700/80 bg-slate-950/80');
+            const titleClr = item?.bull ? 'text-emerald-300' : (item?.bear ? 'text-rose-300' : 'text-amber-300');
+            return `
+              <div class="border ${cls} rounded-xl p-3 space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="text-[11px] text-slate-400 font-bold">${tag}</span>
+                  <span class="font-extrabold ${titleClr}">${item?.nameKu || '--'}</span>
+                </div>
+                <p class="text-[11px] text-slate-200 leading-relaxed">${item?.simpleKu || ''}</p>
+              </div>
+            `;
+          }).join('') + `<div class="text-[11px] text-slate-400 bg-slate-950/60 border border-slate-800 rounded-lg px-3 py-1.5 text-center">${metaRow}</div>`;
+        }
+      }
+
+      // 3: Dynamic Economic News Box
+      const newsList = md?.news || [];
+      document.getElementById('newsCountBadge').textContent = `${newsList.length} هەواڵ`;
+      const newsEl = document.getElementById('dynamicNewsContainer');
+      if (newsList.length === 0) {
+        newsEl.innerHTML = `<div class="col-span-full bg-slate-950/70 border border-slate-700/80 rounded-xl p-3 text-center text-slate-400">ئێستا هیچ هەواڵێکی بەهێز/مامناوەندی USD لە نزیکترین کاتدا تۆمار نەکراوە (یان دوای یەکەم پشکنینی V4.1 نوێ دەبێتەوە).</div>`;
+      } else {
+        const nowMs = Date.now();
+        newsEl.innerHTML = newsList.map(ev => {
+          const isHigh = ev.impact === 'High';
+          const diffMin = Math.round((ev.ts - nowMs) / 60000);
+          let statusTxt = 'تێپەڕی';
+          let statusCls = 'bg-slate-800 text-slate-400';
+          if (Math.abs(diffMin) <= 35 && isHigh) {
+            statusTxt = '⚠️ کاتی هەواڵە (وەستان)';
+            statusCls = 'bg-rose-950 text-rose-300 border border-rose-500/60';
+          } else if (diffMin > 0) {
+            statusTxt = diffMin < 60 ? `پاش ${diffMin} خولەک` : `پاش ${Math.round(diffMin / 60)} کاتژمێر`;
+            statusCls = isHigh ? 'bg-amber-950 text-amber-300 border border-amber-500/50' : 'bg-sky-950 text-sky-300 border border-sky-600/40';
+          }
+          return `
+            <div class="bg-slate-950/85 border ${isHigh ? 'border-rose-600/45' : 'border-slate-700/80'} rounded-xl p-3 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="font-extrabold text-slate-100">${ev.title}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isHigh ? 'bg-rose-950 text-rose-300' : 'bg-amber-950 text-amber-300'}">${isHigh ? 'بەهێز High' : 'مامناوەند'}</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+                <span dir="ltr">${ev.dateStr} • ${ev.timeStr} (سلێمانی)</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${statusCls}">${statusTxt}</span>
+              </div>
+              <div class="text-[11px] text-slate-400">
+                پێشبینی: <b dir="ltr" class="text-slate-200">${ev.forecast}</b> &nbsp;|&nbsp; پێشوو: <b dir="ltr" class="text-slate-200">${ev.previous}</b>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderEngineCard();
+      renderMarketExtras();
+      renderHistory();
+      updateHeaderStatus();
+      syncTvButtons();
+    }
+
+    function syncTvButtons() {
+      document.querySelectorAll('.tv-tf-btn').forEach(b => {
+        const isOn = b.getAttribute('data-tv-tf') === currentTvTf;
+        b.className = isOn
+          ? 'tv-tf-btn px-3 py-1 rounded-lg text-xs font-bold bg-cyan-700 text-white'
+          : 'tv-tf-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800';
+      });
+    }
+
+    function loadTv(interval) {
+      currentTvTf = String(interval);
+      syncTvButtons();
+      const box = document.getElementById('tvChartContainer');
+      const fb = document.getElementById('tvFallbackMsg');
+      box.innerHTML = '';
+      if (typeof TradingView === 'undefined' || !TradingView.widget) {
+        fb.classList.remove('hidden');
+        return;
+      }
+      fb.classList.add('hidden');
+      try {
+        new TradingView.widget({
+          autosize: true,
+          symbol: 'OANDA:XAGUSD',
+          interval: currentTvTf,
+          timezone: 'Asia/Baghdad',
+          theme: 'dark',
+          style: '1',
+          locale: 'en',
+          enable_publishing: false,
+          allow_symbol_change: false,
+          container_id: 'tvChartContainer'
+        });
+      } catch {
+        fb.classList.remove('hidden');
+      }
+    }
+
+    async function syncFromNetlifyServer(triggerScan = false) {
+      // Primary: FREE 24/7 GitHub Actions + GitHub Pages (data/journal.json)
+      try {
+        const res = await fetch(`./data/journal.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.date) {
+            cloudState = data;
+            if (typeof data.lastSpot === 'number' && data.lastSpot > 10) {
+              currentSpot = +data.lastSpot.toFixed(2);
+            }
+            renderAll();
+            return true;
+          }
+        }
+      } catch {}
+      // Secondary fallback: Netlify function if ever hosted on Netlify
+      try {
+        const endpoint = triggerScan ? '/.netlify/functions/api?action=scan' : '/.netlify/functions/api?action=status';
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.date) {
+            cloudState = data;
+            if (typeof data.lastSpot === 'number' && data.lastSpot > 10) {
+              currentSpot = +data.lastSpot.toFixed(2);
+            }
+            renderAll();
+            return true;
+          }
+        }
+      } catch {}
+      renderAll();
+      return false;
+    }
+
+    async function refreshLiveSpotQuote() {
+      try {
+        const r = await fetch('https://api.gold-api.com/price/XAG', { cache: 'no-store' });
+        const d = await r.json();
+        if (d && typeof d.price === 'number' && d.price > 10) {
+          currentSpot = +d.price.toFixed(2);
+          renderEngineCard();
+        }
+      } catch {}
+    }
+
+    // Event bindings
+    function switchMode(mode) {
+      activeMode = mode;
+      renderAll();
+      loadTv(ENGINE_META[mode].tvTf);
+    }
+
+    document.getElementById('tabScalpBtn').addEventListener('click', () => switchMode('SCALP'));
+    document.getElementById('tabDailyBtn').addEventListener('click', () => switchMode('DAILY'));
+    document.getElementById('tabWeeklyBtn').addEventListener('click', () => switchMode('WEEKLY'));
+
+    document.getElementById('tp1Btn').addEventListener('click', () => { tpLevel = 1; renderEngineCard(); });
+    document.getElementById('tp2Btn').addEventListener('click', () => { tpLevel = 2; renderEngineCard(); });
+
+    document.getElementById('scopeSelectedBtn').addEventListener('click', () => {
+      historyScope = 'SELECTED';
+      document.getElementById('scopeSelectedBtn').className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-700 text-white';
+      document.getElementById('scopeAllBtn').className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
+      renderHistory();
+    });
+    document.getElementById('scopeAllBtn').addEventListener('click', () => {
+      historyScope = 'ALL';
+      document.getElementById('scopeAllBtn').className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-cyan-700 text-white';
+      document.getElementById('scopeSelectedBtn').className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
+      renderHistory();
+    });
+
+    document.getElementById('scanNowBtn').addEventListener('click', async () => {
+      showToast('سێرڤەر خەریکی پشکنینی V4ـیە...');
+      const ok = await syncFromNetlifyServer(true);
+      showToast(ok ? 'پشکنینی V4 تەواو بوو ✓' : 'لە دۆخی لۆکاڵیدایت؛ لەسەر Netlify خۆکار کار دەکات.');
+    });
+
+    document.getElementById('exportPdfBtn').addEventListener('click', () => {
+      showToast('پەنجەرەی چاپ / PDF دەکرێتەوە...');
+      setTimeout(() => window.print(), 200);
+    });
+
+    document.getElementById('clearTodayHistoryBtn').addEventListener('click', async () => {
+      if (!confirm('دڵنیایت دەتەوێت تۆمارەکانی ئەمڕۆ سفر بکەیتەوە؟')) return;
+      try {
+        await fetch('/.netlify/functions/api?action=reset');
+      } catch {}
+      cloudState = { date: getTodayStr(), lastSpot: currentSpot, scalpSignals: [], dailySignals: [], weeklySignals: [], prevArchive: cloudState?.prevArchive || [] };
+      renderAll();
+      showToast('تۆمارەکانی ئەمڕۆ سفر کرانەوە.');
+    });
+
+    document.querySelectorAll('.tv-tf-btn').forEach(btn => {
+      btn.addEventListener('click', () => loadTv(btn.getAttribute('data-tv-tf')));
+    });
+
+    // Telegram Settings Panel (for testing)
+    function loadTgCreds() {
+      try {
+        document.getElementById('tgTokenInput').value = localStorage.getItem('silver_tg_token') || '';
+        document.getElementById('tgChatIdInput').value = localStorage.getItem('silver_tg_chat_id') || '';
+      } catch {}
+    }
+
+    document.getElementById('toggleTgSettingsBtn').addEventListener('click', () => {
+      document.getElementById('tgSettingsPanel').classList.toggle('hidden');
+    });
+
+    document.getElementById('saveTgBtn').addEventListener('click', () => {
+      try {
+        localStorage.setItem('silver_tg_token', document.getElementById('tgTokenInput').value.trim());
+        localStorage.setItem('silver_tg_chat_id', document.getElementById('tgChatIdInput').value.trim());
+      } catch {}
+      showToast('زانیارییەکان پاشەکەوت کران ✓');
+    });
+
+    document.getElementById('autoFindChatIdBtn').addEventListener('click', async () => {
+      const token = document.getElementById('tgTokenInput').value.trim();
+      if (!token) return showToast('تکایە سەرەتا Bot Token بنووسە.');
+      try {
+        const r = await fetch(`https://api.telegram.org/bot${token}/getUpdates`);
+        const d = await r.json();
+        const last = d?.result?.[d.result.length - 1];
+        const cid = last?.message?.chat?.id || last?.my_chat_member?.chat?.id;
+        if (cid) {
+          document.getElementById('tgChatIdInput').value = String(cid);
+          localStorage.setItem('silver_tg_token', token);
+          localStorage.setItem('silver_tg_chat_id', String(cid));
+          showToast(`Chat ID دۆزرایەوە: ${cid} ✓`);
+        } else {
+          showToast('سەرەتا Start لە بۆتەکە دابگرە پاشان دووبارە هەوڵ بدە.');
+        }
+      } catch {
+        showToast('دڵنیابەرەوە لە دروستیی Bot Token.');
+      }
+    });
+
+    document.getElementById('testTelegramBtn').addEventListener('click', async () => {
+      try {
+        const res = await fetch('/.netlify/functions/api?action=test_telegram');
+        const data = await res.json();
+        if (data && data.ok) {
+          showToast('نامەی تاقیکردنەوە لە سێرڤەرەوە نێردرا ✓');
+          return;
+        }
+      } catch {}
+      const token = document.getElementById('tgTokenInput').value.trim();
+      const chatId = document.getElementById('tgChatIdInput').value.trim();
+      if (!token || !chatId) return showToast('تکایە Bot Token و Chat ID دابنێ.');
+      try {
+        const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: chatId, text: '✅ تاقیکردنەوەی SilverTarget V4 سەرکەوتوو بوو!', parse_mode: 'HTML' })
+        });
+        const d = await r.json();
+        showToast(d?.ok ? 'نامەی تاقیکردنەوە نێردرا ✓' : 'کێشە لە ناردنی نامەکە هەیە.');
+      } catch {
+        showToast('کێشە لە پەیوەندیی تیلیگرام هەیە.');
+      }
+    });
+
+    // Boot
+    loadTgCreds();
+    renderAll();
+    loadTv('15');
+    syncFromNetlifyServer(false);
+    refreshLiveSpotQuote();
+
+    setInterval(() => syncFromNetlifyServer(false), 15000);
+    setInterval(refreshLiveSpotQuote, 10000);
+  </script>
+</body>
+</html>
