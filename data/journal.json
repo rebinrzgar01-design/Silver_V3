@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
-  "lastSpot": 41.84,
-  "lastChecked": "2026-12-28 14:27 (سلێمانی | V4.1 | Basis -0.17)",
+  "lastSpot": 41.77,
+  "lastChecked": "2026-12-28 15:16 (سلێمانی | V4.1 | Basis -0.27)",
   "lastReportDate": "",
   "lastWeeklyReportDate": "",
   "scalpSignals": [],
@@ -35,35 +35,35 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-28 14:27",
-    "basis": -0.175,
+    "updatedAt": "2026-12-28 15:16",
+    "basis": -0.27,
     "daily": {
       "zones": [
         {
-          "price": 42.41,
-          "low": 42.32,
-          "high": 42.5,
+          "price": 42.31,
+          "low": 42.22,
+          "high": 42.4,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.21,
-          "low": 42.12,
-          "high": 42.3,
+          "price": 42.12,
+          "low": 42.03,
+          "high": 42.21,
           "label": "PDL (بنکەی دوێنێ) (+5 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.65,
-          "low": 41.56,
-          "high": 41.74,
+          "price": 41.55,
+          "low": 41.46,
+          "high": 41.64,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "SUPPORT"
         },
         {
-          "price": 41.49,
-          "low": 41.4,
-          "high": 41.58,
+          "price": 41.4,
+          "low": 41.31,
+          "high": 41.49,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "SUPPORT"
         }
@@ -71,18 +71,18 @@
       "candles": {
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
-        "rsi15": 62,
+        "rsi15": 60,
         "atr1h": 0.38,
         "c15m": {
-          "nameKu": "کاندڵی بێلایان",
+          "nameKu": "کاندڵی سەوزی بەهێز",
           "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
           "bull": false,
           "bear": false
         },
         "c1h": {
-          "nameKu": "پشتڕاستکردنەوەی سەوز",
-          "simpleKu": "لە خوارەوە نرخەکە ڕەتکرایەوە و گەڕایەوە سەرەوە؛ نیشانەی هێمنی بۆ ئەگەری بەرزبوونەوە.",
-          "bull": true,
+          "nameKu": "کاندڵی سەوزی بەهێز",
+          "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
+          "bull": false,
           "bear": false
         }
       }
@@ -90,30 +90,30 @@
     "weekly": {
       "zones": [
         {
-          "price": 43.13,
-          "low": 42.9,
-          "high": 43.35,
+          "price": 43.02,
+          "low": 42.8,
+          "high": 43.25,
           "label": "1D EMA20 (ناوەندی ٢٠ ڕۆژ) (+1 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.57,
-          "low": 42.34,
-          "high": 42.8,
+          "price": 42.48,
+          "low": 42.25,
+          "high": 42.71,
           "label": "PWH (لووتکەی هەفتەی پێشوو)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.21,
-          "low": 40.98,
-          "high": 41.44,
+          "price": 41.11,
+          "low": 40.88,
+          "high": 41.34,
           "label": "پاڵپشتیی ڕۆژانە (1D Swing)",
           "role": "SUPPORT"
         },
         {
-          "price": 40.59,
-          "low": 40.36,
-          "high": 40.82,
+          "price": 40.49,
+          "low": 40.26,
+          "high": 40.72,
           "label": "PWL (بنکەی هەفتەی پێشوو)",
           "role": "SUPPORT"
         }
@@ -122,13 +122,13 @@
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
         "rsi1d": 40,
-        "rsi4h": 53,
+        "rsi4h": 60,
         "atr1d": 1.29,
         "c4h": {
-          "nameKu": "ئەستێرەی دابەزین / ڕەتکردنەوەی سەرەوە",
-          "simpleKu": "لە سەرەوە نرخەکە ڕەتکرایەوە و گەڕایەوە خوارەوە؛ نیشانەی هێمنی بۆ ئەگەری دابەزین.",
-          "bull": false,
-          "bear": true
+          "nameKu": "قوتدانی کڕیاران (Bull Engulf)",
+          "simpleKu": "کڕیاران زۆر چالاکن و کاندڵەکە بە سەوزی بەهێز داخراوە — پاڵنانی بەرزبوونەوە هەیە.",
+          "bull": true,
+          "bear": false
         },
         "c1d": {
           "nameKu": "پشتڕاستکردنەوەی سەوز",
