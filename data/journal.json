@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
-  "lastSpot": 41.64,
-  "lastChecked": "2026-12-28 16:30 (سلێمانی | V4.1 | Basis -0.14)",
+  "lastSpot": 41.87,
+  "lastChecked": "2026-12-28 17:28 (سلێمانی | V4.1 | Basis -0.29)",
   "lastReportDate": "",
   "lastWeeklyReportDate": "",
   "scalpSignals": [],
@@ -23,8 +23,15 @@
   "weeklySignals": [],
   "prevArchive": [],
   "newsCache": {
-    "fetchedAt": 1798443906574,
+    "fetchedAt": 1798468088068,
     "events": [
+      {
+        "title": "President Trump Speaks",
+        "impact": "Medium",
+        "forecast": "-",
+        "previous": "-",
+        "ts": 1798468200000
+      },
       {
         "title": "FOMC Meeting Minutes",
         "impact": "High",
@@ -35,30 +42,30 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-28 16:30",
-    "basis": -0.145,
+    "updatedAt": "2026-12-28 17:28",
+    "basis": -0.29,
     "daily": {
       "zones": [
         {
-          "price": 42.44,
-          "low": 42.35,
-          "high": 42.53,
+          "price": 42.28,
+          "low": 42.19,
+          "high": 42.37,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.24,
-          "low": 42.15,
-          "high": 42.33,
+          "price": 42.1,
+          "low": 42.01,
+          "high": 42.19,
           "label": "PDL (بنکەی دوێنێ) (+5 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.68,
-          "low": 41.59,
-          "high": 41.77,
-          "label": "پاڵپشتیی 1H (Swing)",
-          "role": "RESISTANCE"
+          "price": 41.76,
+          "low": 41.67,
+          "high": 41.85,
+          "label": "بەرگریی 1H (Swing)",
+          "role": "SUPPORT"
         },
         {
           "price": 41.52,
@@ -69,51 +76,51 @@
         }
       ],
       "candles": {
-        "trendKu": "بەرەو خوارەوە ↘",
-        "trendCode": "BEARISH",
-        "rsi15": 40,
-        "atr1h": 0.37,
+        "trendKu": "بەرەو سەرەوە ↗",
+        "trendCode": "BULLISH",
+        "rsi15": 57,
+        "atr1h": 0.36,
         "c15m": {
-          "nameKu": "کاندڵی سووری بەهێز",
+          "nameKu": "کاندڵی بێلایان",
           "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
           "bull": false,
           "bear": false
         },
         "c1h": {
-          "nameKu": "قوتدانی فرۆشیاران (Bear Engulf)",
-          "simpleKu": "فرۆشیاران زاڵن و کاندڵەکە بە سووری بەهێز داخراوە — فشاری دابەزین هەیە.",
-          "bull": false,
-          "bear": true
+          "nameKu": "شکاندنی تیژی سەرەوە (Breakout)",
+          "simpleKu": "کاندڵەکە بە هێزەوە بەرەو سەرەوە شکێنراوە؛ کڕیاران بازاڕ دەبەنە پێشەوە.",
+          "bull": true,
+          "bear": false
         }
       }
     },
     "weekly": {
       "zones": [
         {
-          "price": 43.14,
-          "low": 42.91,
-          "high": 43.37,
+          "price": 43.02,
+          "low": 42.79,
+          "high": 43.24,
           "label": "1D EMA20 (ناوەندی ٢٠ ڕۆژ) (+1 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.6,
-          "low": 42.37,
-          "high": 42.83,
+          "price": 42.46,
+          "low": 42.23,
+          "high": 42.69,
           "label": "PWH (لووتکەی هەفتەی پێشوو)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.24,
-          "low": 41.01,
-          "high": 41.47,
+          "price": 41.09,
+          "low": 40.86,
+          "high": 41.32,
           "label": "پاڵپشتیی ڕۆژانە (1D Swing)",
           "role": "SUPPORT"
         },
         {
-          "price": 40.62,
-          "low": 40.39,
-          "high": 40.85,
+          "price": 40.47,
+          "low": 40.24,
+          "high": 40.7,
           "label": "PWL (بنکەی هەفتەی پێشوو)",
           "role": "SUPPORT"
         }
@@ -121,13 +128,13 @@
       "candles": {
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
-        "rsi1d": 40,
-        "rsi4h": 56,
+        "rsi1d": 41,
+        "rsi4h": 62,
         "atr1d": 1.29,
         "c4h": {
-          "nameKu": "قوتدانی کڕیاران (Bull Engulf)",
-          "simpleKu": "کڕیاران زۆر چالاکن و کاندڵەکە بە سەوزی بەهێز داخراوە — پاڵنانی بەرزبوونەوە هەیە.",
-          "bull": true,
+          "nameKu": "کاندڵی سەوزی بەهێز",
+          "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
+          "bull": false,
           "bear": false
         },
         "c1d": {
@@ -139,6 +146,15 @@
       }
     },
     "news": [
+      {
+        "title": "President Trump Speaks",
+        "impact": "Medium",
+        "forecast": "-",
+        "previous": "-",
+        "dateStr": "12-28",
+        "timeStr": "17:30",
+        "ts": 1798468200000
+      },
       {
         "title": "FOMC Meeting Minutes",
         "impact": "High",
