@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
-  "lastSpot": 42.28,
-  "lastChecked": "2026-12-29 06:34 (سلێمانی | V4.1 | Basis -0.19)",
+  "lastSpot": 42.39,
+  "lastChecked": "2026-12-29 08:34 (سلێمانی | V4.1 | Basis -0.19)",
   "lastReportDate": "2026-12-28",
   "lastWeeklyReportDate": "",
   "scalpSignals": [],
@@ -63,7 +63,7 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-29 06:34",
+    "updatedAt": "2026-12-29 08:34",
     "basis": -0.19,
     "daily": {
       "zones": [
@@ -99,16 +99,16 @@
       "candles": {
         "trendKu": "بەرەو سەرەوە ↗",
         "trendCode": "BULLISH",
-        "rsi15": 59,
-        "atr1h": 0.25,
+        "rsi15": 78,
+        "atr1h": 0.24,
         "c15m": {
-          "nameKu": "کاندڵی بێلایان",
-          "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
+          "nameKu": "کاندڵی سووری بەهێز",
+          "simpleKu": "فرۆشیاران زاڵن و کاندڵەکە بە سووری بەهێز داخراوە — فشاری دابەزین هەیە.",
           "bull": false,
-          "bear": false
+          "bear": true
         },
         "c1h": {
-          "nameKu": "کاندڵی بێلایان",
+          "nameKu": "کاندڵی سووری بەهێز",
           "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
           "bull": false,
           "bear": false
@@ -119,7 +119,7 @@
       "zones": [
         {
           "price": 43.05,
-          "low": 42.82,
+          "low": 42.83,
           "high": 43.28,
           "label": "1D EMA20 (ناوەندی ٢٠ ڕۆژ) (+1 بەهێزتر)",
           "role": "RESISTANCE"
@@ -150,7 +150,7 @@
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
         "rsi1d": 42,
-        "rsi4h": 71,
+        "rsi4h": 63,
         "atr1d": 1.25,
         "c4h": {
           "nameKu": "شکاندنی تیژی سەرەوە (Breakout)",
