@@ -12,7 +12,7 @@ const PROFIT_WEEKLY_45_OZ = 1.40; // +$45/kg
 const PROFIT_WEEKLY_75_OZ = 2.35; // +$75/kg
 
 // Anti-spam cooldowns & minimum entry spacing
-const SCALP_COOLDOWN_MS = 25 * 60 * 1000;      // 25 min
+const SCALP_COOLDOWN_MS = 15 * 60 * 1000;      // 15 min (faster scalp)
 const DAILY_COOLDOWN_MS = 90 * 60 * 1000;      // 90 min
 const WEEKLY_COOLDOWN_MS = 6 * 60 * 60 * 1000; // 6 hr
 const MIN_GAP_SCALP = 0.10;
@@ -348,11 +348,12 @@ function buildScalpEngine(spot, candles15m, candles1h, hourBaghdad, dayOfWeek, n
   if (!candles15m || candles15m.length < 18) return { allow: false };
 
   const atr15 = calcATR(candles15m, 14) || 0.12;
-  // Dead market veto: if 15m candle average move is too tiny, don't scalp into spread!
-  if (atr15 < 0.06) return { allow: false };
+  // Dead market veto: lowered so normal active 15m movement triggers signals
+  if (atr15 < 0.04) return { allow: false };
 
   const closes15m = candles15m.map(x => x.c);
   const rsi15 = calcRSI(closes15m, 14);
+  const ema20_15 = calcEMA(closes15m, 20) || spot;
   const pat15 = inspectCandlePattern(candles15m);
   const lastClosed = candles15m[candles15m.length - 2];
 
@@ -360,32 +361,39 @@ function buildScalpEngine(spot, candles15m, candles1h, hourBaghdad, dayOfWeek, n
   const ema20_1h = calcEMA(closes1h, 20) || spot;
   const trend1h = spot > ema20_1h ? "BULLISH" : "BEARISH";
 
-  // Prior 12 closed 15m bars (3 hours) excluding the latest closed bar
-  const prior12 = candles15m.slice(-14, -2);
-  const priorHigh = Math.max(...prior12.map(c => c.h));
-  const priorLow = Math.min(...prior12.map(c => c.l));
+  // Prior 6 closed 15m bars (1.5 hours) for faster, closer Liquidity Sweep
+  const prior6 = candles15m.slice(-8, -2);
+  const priorHigh = Math.max(...prior6.map(c => c.h));
+  const priorLow = Math.min(...prior6.map(c => c.l));
 
-  // Setup A: Liquidity Sweep & Rejection (false break of 3H high/low, closes back inside!)
-  const sweptLowBuy = lastClosed.l < priorLow && lastClosed.c > priorLow && (pat15.bullish || lastClosed.c > lastClosed.o) && rsi15 <= 45;
-  const sweptHighSell = lastClosed.h > priorHigh && lastClosed.c < priorHigh && (pat15.bearish || lastClosed.c < lastClosed.o) && rsi15 >= 55;
+  // Setup A: Fast Liquidity Sweep & Rejection (1.5H high/low sweep)
+  const sweptLowBuy = lastClosed.l < priorLow && lastClosed.c > priorLow && (pat15.bullish || lastClosed.c > lastClosed.o) && rsi15 <= 52;
+  const sweptHighSell = lastClosed.h > priorHigh && lastClosed.c < priorHigh && (pat15.bearish || lastClosed.c < lastClosed.o) && rsi15 >= 48;
 
-  // Setup B: Pure Momentum Breakdown / Breakout aligned with 1H trend
-  const momSell = pat15.breakdownDown && trend1h === "BEARISH" && rsi15 > 22 && rsi15 < 52;
-  const momBuy = pat15.breakoutUp && trend1h === "BULLISH" && rsi15 < 78 && rsi15 > 48;
+  // Setup B: Momentum aligned with 1H trend
+  const momSell = (pat15.breakdownDown || (lastClosed.c < lastClosed.o && lastClosed.c < ema20_15)) && trend1h === "BEARISH" && rsi15 > 25 && rsi15 < 58;
+  const momBuy = (pat15.breakoutUp || (lastClosed.c > lastClosed.o && lastClosed.c > ema20_15)) && trend1h === "BULLISH" && rsi15 < 75 && rsi15 > 42;
+
+  // Setup C: EMA20 Pullback (close, high-frequency scalp with 1H trend)
+  const nearEma15 = Math.abs(lastClosed.c - ema20_15) <= Math.max(0.08, atr15 * 0.8);
+  const pbBuy = nearEma15 && trend1h === "BULLISH" && lastClosed.c > lastClosed.o && rsi15 >= 40 && rsi15 <= 65;
+  const pbSell = nearEma15 && trend1h === "BEARISH" && lastClosed.c < lastClosed.o && rsi15 >= 35 && rsi15 <= 60;
 
   let side = null, pct = 0, setupKu = "";
-  if (sweptLowBuy) { side = "BUY"; pct = 84; setupKu = "ڕاوکردنی لیکویدیتی خوارەوە (Sweep)"; }
-  else if (sweptHighSell) { side = "SELL"; pct = 84; setupKu = "ڕاوکردنی لیکویدیتی سەرەوە (Sweep)"; }
-  else if (momSell) { side = "SELL"; pct = 80; setupKu = "شکاندنی تیژی خوارەوە (Momentum)"; }
-  else if (momBuy) { side = "BUY"; pct = 80; setupKu = "شکاندنی تیژی سەرەوە (Momentum)"; }
+  if (sweptLowBuy) { side = "BUY"; pct = 82; setupKu = "ڕاوکردنی لیکویدیتی خوارەوە (Sweep 1.5H)"; }
+  else if (sweptHighSell) { side = "SELL"; pct = 82; setupKu = "ڕاوکردنی لیکویدیتی سەرەوە (Sweep 1.5H)"; }
+  else if (momSell) { side = "SELL"; pct = 78; setupKu = "مۆمێنتۆمی خوارەوە (Momentum)"; }
+  else if (momBuy) { side = "BUY"; pct = 78; setupKu = "مۆمێنتۆمی سەرەوە (Momentum)"; }
+  else if (pbBuy) { side = "BUY"; pct = 75; setupKu = "گەڕانەوەی EMA20 بەرەو سەرەوە"; }
+  else if (pbSell) { side = "SELL"; pct = 75; setupKu = "گەڕانەوەی EMA20 بەرەو خوارەوە"; }
 
   if (!side) return { allow: false };
 
-  // Prefer +$10/kg when volatility supports it (much safer against Sulaymaniyah spread!)
-  const use10Kg = atr15 >= 0.13 || momBuy || momSell;
+  // Default to closer +$5/kg target for higher hit rate; use +$10/kg only on strong volatility
+  const use10Kg = atr15 >= 0.18;
   const targetOz = use10Kg ? PROFIT_SCALP_10_OZ : PROFIT_SCALP_5_OZ;
   const profitLabel = use10Kg ? "+$10/kg" : "+$5/kg";
-  const stopOz = +clamp(atr15 * 1.4, 0.18, 0.30).toFixed(2);
+  const stopOz = +clamp(atr15 * 1.25, 0.16, 0.28).toFixed(2);
 
   return {
     allow: true, side, pct, targetOz, stopOz, profitLabel,
