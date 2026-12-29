@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
-  "lastSpot": 41.12,
-  "lastChecked": "2026-12-30 00:16 (سلێمانی | V4.1 | Basis -0.22)",
+  "lastSpot": 41.18,
+  "lastChecked": "2026-12-30 00:57 (سلێمانی | V4.1 | Basis -0.19)",
   "lastReportDate": "2026-12-28",
   "lastWeeklyReportDate": "",
   "scalpSignals": [],
@@ -152,7 +152,7 @@
     }
   ],
   "newsCache": {
-    "fetchedAt": 1798559428836,
+    "fetchedAt": 1798581434746,
     "events": [
       {
         "title": "President Trump Speaks",
@@ -171,35 +171,35 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-30 00:16",
-    "basis": -0.22,
+    "updatedAt": "2026-12-30 00:57",
+    "basis": -0.19,
     "daily": {
       "zones": [
         {
-          "price": 42.01,
-          "low": 41.93,
-          "high": 42.09,
+          "price": 42.04,
+          "low": 41.96,
+          "high": 42.12,
           "label": "بەرگریی 1H (Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.86,
-          "low": 41.78,
-          "high": 41.94,
+          "price": 41.89,
+          "low": 41.81,
+          "high": 41.97,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.55,
-          "low": 41.47,
-          "high": 41.63,
+          "price": 41.59,
+          "low": 41.51,
+          "high": 41.67,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.37,
-          "low": 41.29,
-          "high": 41.45,
+          "price": 41.4,
+          "low": 41.32,
+          "high": 41.48,
           "label": "S1 (پاڵپشتی دوێنێ) (+5 بەهێزتر)",
           "role": "RESISTANCE"
         }
@@ -207,16 +207,16 @@
       "candles": {
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
-        "rsi15": 39,
+        "rsi15": 48,
         "atr1h": 0.33,
         "c15m": {
-          "nameKu": "پشتڕاستکردنەوەی سەوز",
-          "simpleKu": "لە خوارەوە نرخەکە ڕەتکرایەوە و گەڕایەوە سەرەوە؛ نیشانەی هێمنی بۆ ئەگەری بەرزبوونەوە.",
-          "bull": true,
+          "nameKu": "کاندڵی بێلایان",
+          "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
+          "bull": false,
           "bear": false
         },
         "c1h": {
-          "nameKu": "پشتڕاستکردنەوەی سەوز",
+          "nameKu": "چەکووش / ڕەتکردنەوەی خوارەوە",
           "simpleKu": "لە خوارەوە نرخەکە ڕەتکرایەوە و گەڕایەوە سەرەوە؛ نیشانەی هێمنی بۆ ئەگەری بەرزبوونەوە.",
           "bull": true,
           "bear": false
@@ -226,30 +226,30 @@
     "weekly": {
       "zones": [
         {
-          "price": 46.02,
-          "low": 45.79,
-          "high": 46.25,
+          "price": 46.05,
+          "low": 45.82,
+          "high": 46.28,
           "label": "بەرگریی ڕۆژانە (1D Swing) (+1 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.66,
-          "low": 42.43,
-          "high": 42.89,
+          "price": 42.69,
+          "low": 42.46,
+          "high": 42.92,
           "label": "PWH (لووتکەی هەفتەی پێشوو) (+1 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.16,
-          "low": 40.93,
-          "high": 41.39,
+          "price": 41.19,
+          "low": 40.96,
+          "high": 41.42,
           "label": "پاڵپشتیی ڕۆژانە (1D Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 40.54,
-          "low": 40.31,
-          "high": 40.77,
+          "price": 40.57,
+          "low": 40.34,
+          "high": 40.8,
           "label": "PWL (بنکەی هەفتەی پێشوو)",
           "role": "SUPPORT"
         }
@@ -258,7 +258,7 @@
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
         "rsi1d": 37,
-        "rsi4h": 29,
+        "rsi4h": 30,
         "atr1d": 1.25,
         "c4h": {
           "nameKu": "شکاندنی تیژی خوارەوە (Breakdown)",
