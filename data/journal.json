@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
-  "lastSpot": 42.5,
-  "lastChecked": "2026-12-29 11:00 (سلێمانی | V4.1 | Basis -0.34)",
+  "lastSpot": 42.8,
+  "lastChecked": "2026-12-29 11:55 (سلێمانی | V4.1 | Basis -0.32)",
   "lastReportDate": "2026-12-28",
   "lastWeeklyReportDate": "",
   "scalpSignals": [
@@ -14,9 +14,10 @@
       "target": 42.68,
       "stopPrice": 42.34,
       "profitLabel": "+$5/kg",
-      "status": "PENDING",
-      "hitTime": null,
-      "telegramMessageId": 9
+      "status": "HIT",
+      "hitTime": "11:55",
+      "telegramMessageId": 9,
+      "hitPrice": 42.8
     }
   ],
   "dailySignals": [],
@@ -91,35 +92,35 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-29 11:00",
-    "basis": -0.335,
+    "updatedAt": "2026-12-29 11:55",
+    "basis": -0.315,
     "daily": {
       "zones": [
         {
-          "price": 42.37,
-          "low": 42.29,
-          "high": 42.45,
+          "price": 42.38,
+          "low": 42.3,
+          "high": 42.46,
           "label": "بەرگریی 1H (Swing)",
           "role": "SUPPORT"
         },
         {
-          "price": 41.9,
-          "low": 41.82,
-          "high": 41.98,
+          "price": 41.91,
+          "low": 41.83,
+          "high": 41.99,
           "label": "بەرگریی 1H (Swing)",
           "role": "SUPPORT"
         },
         {
-          "price": 41.73,
-          "low": 41.66,
-          "high": 41.81,
+          "price": 41.76,
+          "low": 41.68,
+          "high": 41.84,
           "label": "بەرگریی 1H (Swing) (+1 بەهێزتر)",
           "role": "SUPPORT"
         },
         {
-          "price": 41.26,
-          "low": 41.18,
-          "high": 41.34,
+          "price": 41.28,
+          "low": 41.2,
+          "high": 41.36,
           "label": "S1 (پاڵپشتی دوێنێ) (+5 بەهێزتر)",
           "role": "SUPPORT"
         }
@@ -127,13 +128,13 @@
       "candles": {
         "trendKu": "بەرەو سەرەوە ↗",
         "trendCode": "BULLISH",
-        "rsi15": 68,
-        "atr1h": 0.24,
+        "rsi15": 70,
+        "atr1h": 0.27,
         "c15m": {
-          "nameKu": "کاندڵی سەوزی بەهێز",
-          "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
+          "nameKu": "کاندڵی سووری بەهێز",
+          "simpleKu": "فرۆشیاران زاڵن و کاندڵەکە بە سووری بەهێز داخراوە — فشاری دابەزین هەیە.",
           "bull": false,
-          "bear": false
+          "bear": true
         },
         "c1h": {
           "nameKu": "شکاندنی تیژی سەرەوە (Breakout)",
@@ -146,30 +147,30 @@
     "weekly": {
       "zones": [
         {
-          "price": 45.9,
-          "low": 45.67,
-          "high": 46.13,
+          "price": 45.92,
+          "low": 45.69,
+          "high": 46.15,
           "label": "بەرگریی ڕۆژانە (1D Swing) (+1 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.92,
-          "low": 42.7,
-          "high": 43.15,
+          "price": 42.95,
+          "low": 42.73,
+          "high": 43.18,
           "label": "1D EMA20 (ناوەندی ٢٠ ڕۆژ) (+1 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.38,
-          "low": 42.15,
-          "high": 42.61,
+          "price": 42.4,
+          "low": 42.17,
+          "high": 42.63,
           "label": "PWH (لووتکەی هەفتەی پێشوو)",
           "role": "SUPPORT"
         },
         {
-          "price": 41.05,
-          "low": 40.82,
-          "high": 41.28,
+          "price": 41.07,
+          "low": 40.84,
+          "high": 41.3,
           "label": "پاڵپشتیی ڕۆژانە (1D Swing)",
           "role": "SUPPORT"
         }
@@ -177,13 +178,13 @@
       "candles": {
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
-        "rsi1d": 43,
-        "rsi4h": 66,
+        "rsi1d": 44,
+        "rsi4h": 67,
         "atr1d": 1.25,
         "c4h": {
-          "nameKu": "شکاندنی تیژی سەرەوە (Breakout)",
-          "simpleKu": "کاندڵەکە بە هێزەوە بەرەو سەرەوە شکێنراوە؛ کڕیاران بازاڕ دەبەنە پێشەوە.",
-          "bull": true,
+          "nameKu": "کاندڵی بێلایان",
+          "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
+          "bull": false,
           "bear": false
         },
         "c1d": {
