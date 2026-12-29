@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
-  "lastSpot": 41.18,
-  "lastChecked": "2026-12-30 00:57 (سلێمانی | V4.1 | Basis -0.19)",
+  "lastSpot": 41.2,
+  "lastChecked": "2026-12-30 01:30 (سلێمانی | V4.1 | Basis -0.20)",
   "lastReportDate": "2026-12-28",
   "lastWeeklyReportDate": "",
   "scalpSignals": [],
@@ -171,28 +171,28 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-30 00:57",
-    "basis": -0.19,
+    "updatedAt": "2026-12-30 01:30",
+    "basis": -0.195,
     "daily": {
       "zones": [
         {
-          "price": 42.04,
-          "low": 41.96,
-          "high": 42.12,
+          "price": 42.03,
+          "low": 41.95,
+          "high": 42.11,
           "label": "بەرگریی 1H (Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.89,
-          "low": 41.81,
-          "high": 41.97,
+          "price": 41.88,
+          "low": 41.8,
+          "high": 41.96,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.59,
-          "low": 41.51,
-          "high": 41.67,
+          "price": 41.58,
+          "low": 41.5,
+          "high": 41.66,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "RESISTANCE"
         },
@@ -207,16 +207,16 @@
       "candles": {
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
-        "rsi15": 48,
+        "rsi15": 51,
         "atr1h": 0.33,
         "c15m": {
-          "nameKu": "کاندڵی بێلایان",
-          "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
-          "bull": false,
+          "nameKu": "پشتڕاستکردنەوەی سەوز",
+          "simpleKu": "لە خوارەوە نرخەکە ڕەتکرایەوە و گەڕایەوە سەرەوە؛ نیشانەی هێمنی بۆ ئەگەری بەرزبوونەوە.",
+          "bull": true,
           "bear": false
         },
         "c1h": {
-          "nameKu": "چەکووش / ڕەتکردنەوەی خوارەوە",
+          "nameKu": "پشتڕاستکردنەوەی سەوز",
           "simpleKu": "لە خوارەوە نرخەکە ڕەتکرایەوە و گەڕایەوە سەرەوە؛ نیشانەی هێمنی بۆ ئەگەری بەرزبوونەوە.",
           "bull": true,
           "bear": false
@@ -226,10 +226,10 @@
     "weekly": {
       "zones": [
         {
-          "price": 46.05,
-          "low": 45.82,
-          "high": 46.28,
-          "label": "بەرگریی ڕۆژانە (1D Swing) (+1 بەهێزتر)",
+          "price": 43.13,
+          "low": 42.9,
+          "high": 43.36,
+          "label": "بەرگریی ڕۆژانە (1D Swing)",
           "role": "RESISTANCE"
         },
         {
@@ -244,12 +244,12 @@
           "low": 40.96,
           "high": 41.42,
           "label": "پاڵپشتیی ڕۆژانە (1D Swing)",
-          "role": "RESISTANCE"
+          "role": "SUPPORT"
         },
         {
-          "price": 40.57,
-          "low": 40.34,
-          "high": 40.8,
+          "price": 40.56,
+          "low": 40.33,
+          "high": 40.79,
           "label": "PWL (بنکەی هەفتەی پێشوو)",
           "role": "SUPPORT"
         }
