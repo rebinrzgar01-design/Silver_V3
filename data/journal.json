@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
-  "lastSpot": 40.39,
-  "lastChecked": "2026-12-30 20:33 (سلێمانی | V4.1)",
+  "lastSpot": 40.36,
+  "lastChecked": "2026-12-30 21:14 (سلێمانی | V4.1)",
   "lastReportDate": "2026-12-28",
   "lastWeeklyReportDate": "",
   "scalpSignals": [
@@ -96,6 +96,19 @@
     }
   ],
   "weeklySignals": [
+    {
+      "id": 1798654476736,
+      "time": "21:14",
+      "side": "SELL",
+      "pct": 90,
+      "entry": 40.36,
+      "target": 38.01,
+      "stopPrice": 41.43,
+      "profitLabel": "+$75/kg",
+      "status": "PENDING",
+      "hitTime": null,
+      "telegramMessageId": 34
+    },
     {
       "id": 1798578975896,
       "time": "00:16",
@@ -260,35 +273,35 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-30 20:33",
+    "updatedAt": "2026-12-30 21:14",
     "basis": 0,
     "daily": {
       "zones": [
         {
-          "price": 41.4,
-          "low": 41.32,
-          "high": 41.48,
+          "price": 41.37,
+          "low": 41.29,
+          "high": 41.45,
           "label": "R1 (بەرگری دوێنێ) (+2 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 40.95,
-          "low": 40.87,
-          "high": 41.03,
+          "price": 40.92,
+          "low": 40.84,
+          "high": 41,
           "label": "پاڵپشتیی 1H (Swing) (+2 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 40.76,
-          "low": 40.68,
-          "high": 40.84,
+          "price": 40.73,
+          "low": 40.65,
+          "high": 40.81,
           "label": "S1 (پاڵپشتی دوێنێ)",
           "role": "RESISTANCE"
         },
         {
-          "price": 40.58,
-          "low": 40.5,
-          "high": 40.66,
+          "price": 40.55,
+          "low": 40.47,
+          "high": 40.63,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "RESISTANCE"
         }
@@ -315,30 +328,30 @@
     "weekly": {
       "zones": [
         {
-          "price": 43.15,
-          "low": 42.92,
-          "high": 43.38,
+          "price": 43.12,
+          "low": 42.89,
+          "high": 43.35,
           "label": "بەرگریی ڕۆژانە (1D Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.45,
-          "low": 42.22,
-          "high": 42.67,
+          "price": 42.41,
+          "low": 42.18,
+          "high": 42.64,
           "label": "PWH (لووتکەی هەفتەی پێشوو) (+1 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.21,
-          "low": 40.98,
-          "high": 41.44,
+          "price": 41.18,
+          "low": 40.95,
+          "high": 41.41,
           "label": "پاڵپشتیی ڕۆژانە (1D Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 40.59,
-          "low": 40.36,
-          "high": 40.82,
+          "price": 40.56,
+          "low": 40.33,
+          "high": 40.79,
           "label": "PWL (بنکەی هەفتەی پێشوو) (+1 بەهێزتر)",
           "role": "RESISTANCE"
         }
