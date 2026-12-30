@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
-  "lastSpot": 40.87,
-  "lastChecked": "2026-12-30 14:51 (سلێمانی | V4.1 | Basis -0.14)",
+  "lastSpot": 40.91,
+  "lastChecked": "2026-12-30 15:30 (سلێمانی | V4.1 | Basis -0.12)",
   "lastReportDate": "2026-12-28",
   "lastWeeklyReportDate": "",
   "scalpSignals": [
@@ -217,85 +217,85 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-30 14:51",
-    "basis": -0.135,
+    "updatedAt": "2026-12-30 15:30",
+    "basis": -0.115,
     "daily": {
       "zones": [
         {
-          "price": 41.44,
-          "low": 41.36,
+          "price": 41.45,
+          "low": 41.37,
           "high": 41.52,
           "label": "بەرگریی 1H (Swing) (+1 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.05,
-          "low": 40.97,
-          "high": 41.13,
+          "price": 41.26,
+          "low": 41.18,
+          "high": 41.34,
+          "label": "Pivot (ناوەندی دوێنێ)",
+          "role": "RESISTANCE"
+        },
+        {
+          "price": 41.06,
+          "low": 40.98,
+          "high": 41.14,
           "label": "پاڵپشتیی 1H (Swing) (+2 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 40.89,
-          "low": 40.81,
-          "high": 40.97,
-          "label": "PDL (بنکەی دوێنێ) (+1 بەهێزتر)",
-          "role": "RESISTANCE"
-        },
-        {
-          "price": 40.66,
-          "low": 40.58,
-          "high": 40.74,
-          "label": "S1 (پاڵپشتی دوێنێ)",
+          "price": 40.9,
+          "low": 40.82,
+          "high": 40.98,
+          "label": "S1 (پاڵپشتی دوێنێ) (+1 بەهێزتر)",
           "role": "SUPPORT"
         }
       ],
       "candles": {
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
-        "rsi15": 21,
-        "atr1h": 0.26,
+        "rsi15": 24,
+        "atr1h": 0.27,
         "c15m": {
-          "nameKu": "ئەستێرەی دابەزین / ڕەتکردنەوەی سەرەوە",
-          "simpleKu": "لە سەرەوە نرخەکە ڕەتکرایەوە و گەڕایەوە خوارەوە؛ نیشانەی هێمنی بۆ ئەگەری دابەزین.",
-          "bull": false,
-          "bear": true
+          "nameKu": "چەکووش / ڕەتکردنەوەی خوارەوە",
+          "simpleKu": "لە خوارەوە نرخەکە ڕەتکرایەوە و گەڕایەوە سەرەوە؛ نیشانەی هێمنی بۆ ئەگەری بەرزبوونەوە.",
+          "bull": true,
+          "bear": false
         },
         "c1h": {
-          "nameKu": "شکاندنی تیژی خوارەوە (Breakdown)",
-          "simpleKu": "کاندڵەکە بە توندی بۆ خوارەوە شکێنراوە؛ فرۆشیاران دەسەڵاتی تەواویان گرتووە.",
+          "nameKu": "کاندڵی بێلایان",
+          "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
           "bull": false,
-          "bear": true
+          "bear": false
         }
       }
     },
     "weekly": {
       "zones": [
         {
-          "price": 42.58,
-          "low": 42.35,
-          "high": 42.81,
+          "price": 42.76,
+          "low": 42.53,
+          "high": 42.99,
           "label": "1D EMA20 (ناوەندی ٢٠ ڕۆژ)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.16,
-          "low": 41.93,
-          "high": 42.39,
+          "price": 42.36,
+          "low": 42.13,
+          "high": 42.59,
           "label": "PWH (لووتکەی هەفتەی پێشوو)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.11,
-          "low": 40.88,
-          "high": 41.34,
+          "price": 41.31,
+          "low": 41.08,
+          "high": 41.54,
           "label": "پاڵپشتیی ڕۆژانە (1D Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 40.49,
-          "low": 40.26,
-          "high": 40.72,
+          "price": 40.69,
+          "low": 40.46,
+          "high": 40.92,
           "label": "PWL (بنکەی هەفتەی پێشوو) (+1 بەهێزتر)",
           "role": "SUPPORT"
         }
@@ -304,13 +304,13 @@
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
         "rsi1d": 34,
-        "rsi4h": 37,
+        "rsi4h": 39,
         "atr1d": 1.26,
         "c4h": {
-          "nameKu": "شکاندنی تیژی سەرەوە (Breakout)",
-          "simpleKu": "کاندڵەکە بە هێزەوە بەرەو سەرەوە شکێنراوە؛ کڕیاران بازاڕ دەبەنە پێشەوە.",
-          "bull": true,
-          "bear": false
+          "nameKu": "شکاندنی تیژی خوارەوە (Breakdown)",
+          "simpleKu": "کاندڵەکە بە توندی بۆ خوارەوە شکێنراوە؛ فرۆشیاران دەسەڵاتی تەواویان گرتووە.",
+          "bull": false,
+          "bear": true
         },
         "c1d": {
           "nameKu": "شکاندنی تیژی خوارەوە (Breakdown)",
