@@ -1,7 +1,7 @@
 {
   "date": "2026-12-31",
-  "lastSpot": 40.48,
-  "lastChecked": "2026-12-31 02:19 (سلێمانی | V4.1)",
+  "lastSpot": 40.38,
+  "lastChecked": "2026-12-31 02:54 (سلێمانی | V4.1)",
   "lastReportDate": "2026-12-30",
   "lastWeeklyReportDate": "",
   "scalpSignals": [],
@@ -293,35 +293,35 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-31 02:19",
+    "updatedAt": "2026-12-31 02:54",
     "basis": 0,
     "daily": {
       "zones": [
         {
-          "price": 40.98,
-          "low": 40.9,
-          "high": 41.05,
+          "price": 40.88,
+          "low": 40.8,
+          "high": 40.96,
           "label": "PDL (بنکەی دوێنێ) (+1 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 40.75,
-          "low": 40.67,
-          "high": 40.83,
+          "price": 40.66,
+          "low": 40.58,
+          "high": 40.73,
           "label": "بەرگریی 1H (Swing) (+1 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 40.58,
-          "low": 40.5,
-          "high": 40.66,
+          "price": 40.48,
+          "low": 40.4,
+          "high": 40.56,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 40.26,
-          "low": 40.18,
-          "high": 40.34,
+          "price": 40.16,
+          "low": 40.08,
+          "high": 40.24,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "SUPPORT"
         }
@@ -348,30 +348,30 @@
     "weekly": {
       "zones": [
         {
-          "price": 43.15,
-          "low": 42.92,
-          "high": 43.38,
-          "label": "بەرگریی ڕۆژانە (1D Swing)",
+          "price": 42.53,
+          "low": 42.3,
+          "high": 42.76,
+          "label": "1D EMA20 (ناوەندی ٢٠ ڕۆژ)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.45,
-          "low": 42.22,
-          "high": 42.68,
-          "label": "PWH (لووتکەی هەفتەی پێشوو) (+1 بەهێزتر)",
+          "price": 42.16,
+          "low": 41.93,
+          "high": 42.39,
+          "label": "PWH (لووتکەی هەفتەی پێشوو)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.21,
-          "low": 40.98,
-          "high": 41.44,
+          "price": 41.11,
+          "low": 40.88,
+          "high": 41.34,
           "label": "پاڵپشتیی ڕۆژانە (1D Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 40.59,
-          "low": 40.36,
-          "high": 40.82,
+          "price": 40.49,
+          "low": 40.26,
+          "high": 40.72,
           "label": "PWL (بنکەی هەفتەی پێشوو) (+1 بەهێزتر)",
           "role": "RESISTANCE"
         }
