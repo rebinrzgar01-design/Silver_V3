@@ -1,42 +1,48 @@
 {
-  "date": "2026-12-31",
-  "lastSpot": 42.44,
-  "lastChecked": "2026-12-31 23:29 (سلێمانی | V4.1)",
+  "date": "2027-01-01",
+  "lastSpot": 42.32,
+  "lastChecked": "2027-01-01 00:12 (سلێمانی | V4.1)",
   "lastReportDate": "2026-12-30",
   "lastWeeklyReportDate": "",
   "scalpSignals": [],
   "dailySignals": [],
-  "weeklySignals": [
-    {
-      "id": 1798736090584,
-      "time": "19:54",
-      "side": "SELL",
-      "pct": 90,
-      "entry": 42.3,
-      "target": 39.95,
-      "stopPrice": 43.38,
-      "profitLabel": "+$75/kg",
-      "status": "PENDING",
-      "hitTime": null,
-      "telegramMessageId": 39
-    },
-    {
-      "id": 1798665695165,
-      "time": "00:21",
-      "side": "SELL",
-      "pct": 90,
-      "entry": 40.4,
-      "target": 38.05,
-      "stopPrice": 41.47,
-      "profitLabel": "+$75/kg",
-      "status": "CANCELLED",
-      "hitTime": null,
-      "telegramMessageId": 37,
-      "cancelTime": "07:24",
-      "cancelPrice": 41.8
-    }
-  ],
+  "weeklySignals": [],
   "prevArchive": [
+    {
+      "date": "2026-12-31",
+      "scalpSignals": [],
+      "dailySignals": [],
+      "weeklySignals": [
+        {
+          "id": 1798736090584,
+          "time": "19:54",
+          "side": "SELL",
+          "pct": 90,
+          "entry": 42.3,
+          "target": 39.95,
+          "stopPrice": 43.38,
+          "profitLabel": "+$75/kg",
+          "status": "PENDING",
+          "hitTime": null,
+          "telegramMessageId": 39
+        },
+        {
+          "id": 1798665695165,
+          "time": "00:21",
+          "side": "SELL",
+          "pct": 90,
+          "entry": 40.4,
+          "target": 38.05,
+          "stopPrice": 41.47,
+          "profitLabel": "+$75/kg",
+          "status": "CANCELLED",
+          "hitTime": null,
+          "telegramMessageId": 37,
+          "cancelTime": "07:24",
+          "cancelPrice": 41.8
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "scalpSignals": [
@@ -308,35 +314,35 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-31 23:29",
+    "updatedAt": "2027-01-01 00:12",
     "basis": 0,
     "daily": {
       "zones": [
         {
-          "price": 43.26,
-          "low": 43.16,
-          "high": 43.36,
+          "price": 43.13,
+          "low": 43.03,
+          "high": 43.23,
           "label": "بەرگریی 1H (Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.45,
-          "low": 42.35,
-          "high": 42.55,
+          "price": 42.34,
+          "low": 42.24,
+          "high": 42.44,
           "label": "بەرگریی 1H (Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.17,
-          "low": 42.07,
-          "high": 42.27,
+          "price": 42.05,
+          "low": 41.95,
+          "high": 42.15,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "SUPPORT"
         },
         {
-          "price": 41.86,
-          "low": 41.76,
-          "high": 41.96,
+          "price": 41.74,
+          "low": 41.64,
+          "high": 41.84,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "SUPPORT"
         }
@@ -363,30 +369,30 @@
     "weekly": {
       "zones": [
         {
-          "price": 46.34,
-          "low": 46.11,
-          "high": 46.57,
+          "price": 46.22,
+          "low": 45.99,
+          "high": 46.45,
           "label": "1D EMA50 (ناوەندی ٥٠ ڕۆژ)",
           "role": "RESISTANCE"
         },
         {
-          "price": 43.1,
-          "low": 42.87,
-          "high": 43.33,
+          "price": 42.98,
+          "low": 42.75,
+          "high": 43.21,
           "label": "بەرگریی ڕۆژانە (1D Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.32,
-          "low": 42.09,
-          "high": 42.55,
+          "price": 42.2,
+          "low": 41.97,
+          "high": 42.43,
           "label": "PWH (لووتکەی هەفتەی پێشوو) (+2 بەهێزتر)",
           "role": "SUPPORT"
         },
         {
-          "price": 41.16,
-          "low": 40.93,
-          "high": 41.39,
+          "price": 41.04,
+          "low": 40.81,
+          "high": 41.27,
           "label": "پاڵپشتیی ڕۆژانە (1D Swing)",
           "role": "SUPPORT"
         }
