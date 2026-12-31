@@ -1,7 +1,7 @@
 {
   "date": "2026-12-31",
-  "lastSpot": 42.3,
-  "lastChecked": "2026-12-31 19:54 (سلێمانی | V4.1)",
+  "lastSpot": 42.26,
+  "lastChecked": "2026-12-31 20:37 (سلێمانی | V4.1)",
   "lastReportDate": "2026-12-30",
   "lastWeeklyReportDate": "",
   "scalpSignals": [],
@@ -308,35 +308,35 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-31 19:54",
+    "updatedAt": "2026-12-31 20:37",
     "basis": 0,
     "daily": {
       "zones": [
         {
-          "price": 42.38,
-          "low": 42.27,
-          "high": 42.49,
+          "price": 42.97,
+          "low": 42.86,
+          "high": 43.08,
           "label": "بەرگریی 1H (Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.79,
-          "low": 41.68,
-          "high": 41.9,
+          "price": 42.17,
+          "low": 42.06,
+          "high": 42.28,
+          "label": "بەرگریی 1H (Swing)",
+          "role": "SUPPORT"
+        },
+        {
+          "price": 41.58,
+          "low": 41.47,
+          "high": 41.69,
           "label": "پاڵپشتیی 1H (Swing)",
           "role": "SUPPORT"
         },
         {
-          "price": 41.29,
-          "low": 41.18,
-          "high": 41.4,
-          "label": "PDH (لووتکەی دوێنێ) (+1 بەهێزتر)",
-          "role": "SUPPORT"
-        },
-        {
-          "price": 40.03,
-          "low": 39.92,
-          "high": 40.14,
+          "price": 39.82,
+          "low": 39.71,
+          "high": 39.93,
           "label": "PDL (بنکەی دوێنێ) (+2 بەهێزتر)",
           "role": "SUPPORT"
         }
@@ -345,7 +345,7 @@
         "trendKu": "بەرەو سەرەوە ↗",
         "trendCode": "BULLISH",
         "rsi15": 50,
-        "atr1h": 0.44,
+        "atr1h": 0.43,
         "c15m": {
           "nameKu": "داتا بەس نییە",
           "simpleKu": "هێشتا داتای پێویست لەبەردەستدا نییە.",
@@ -353,7 +353,7 @@
           "bear": false
         },
         "c1h": {
-          "nameKu": "کاندڵی بێلایان",
+          "nameKu": "کاندڵی سەوزی بەهێز",
           "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
           "bull": false,
           "bear": false
@@ -363,39 +363,39 @@
     "weekly": {
       "zones": [
         {
-          "price": 46.27,
-          "low": 46.04,
-          "high": 46.5,
+          "price": 46.06,
+          "low": 45.83,
+          "high": 46.29,
           "label": "1D EMA50 (ناوەندی ٥٠ ڕۆژ)",
           "role": "RESISTANCE"
         },
         {
-          "price": 43.03,
-          "low": 42.8,
-          "high": 43.26,
+          "price": 42.81,
+          "low": 42.58,
+          "high": 43.04,
           "label": "بەرگریی ڕۆژانە (1D Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.24,
-          "low": 42.01,
-          "high": 42.47,
+          "price": 42.03,
+          "low": 41.8,
+          "high": 42.26,
           "label": "PWH (لووتکەی هەفتەی پێشوو) (+2 بەهێزتر)",
           "role": "SUPPORT"
         },
         {
-          "price": 41.09,
-          "low": 40.86,
-          "high": 41.32,
+          "price": 40.87,
+          "low": 40.64,
+          "high": 41.1,
           "label": "پاڵپشتیی ڕۆژانە (1D Swing)",
           "role": "SUPPORT"
         }
       ],
       "candles": {
-        "trendKu": "بەرەو خوارەوە ↘",
-        "trendCode": "BEARISH",
+        "trendKu": "ئاسۆیی ↔",
+        "trendCode": "NEUTRAL",
         "rsi1d": 46,
-        "rsi4h": 50,
+        "rsi4h": 52,
         "atr1d": 1.27,
         "c4h": {
           "nameKu": "قوتدانی کڕیاران (Bull Engulf)",
