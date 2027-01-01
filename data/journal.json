@@ -1,7 +1,7 @@
 {
   "date": "2027-01-01",
   "lastSpot": 42.26,
-  "lastChecked": "2027-01-01 12:55 (سلێمانی | V4.1)",
+  "lastChecked": "2027-01-01 13:40 (سلێمانی | V4.1)",
   "lastReportDate": "2026-12-30",
   "lastWeeklyReportDate": "",
   "scalpSignals": [],
@@ -314,7 +314,7 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2027-01-01 12:55",
+    "updatedAt": "2027-01-01 13:40",
     "basis": 0,
     "daily": {
       "zones": [
