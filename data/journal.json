@@ -1,7 +1,7 @@
 {
   "date": "2027-01-01",
   "lastSpot": 42.26,
-  "lastChecked": "2027-01-01 07:09 (سلێمانی | V4.1)",
+  "lastChecked": "2027-01-01 08:07 (سلێمانی | V4.1)",
   "lastReportDate": "2026-12-30",
   "lastWeeklyReportDate": "",
   "scalpSignals": [],
@@ -314,14 +314,14 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2027-01-01 07:09",
+    "updatedAt": "2027-01-01 08:07",
     "basis": 0,
     "daily": {
       "zones": [
         {
-          "price": 42.59,
-          "low": 42.49,
-          "high": 42.69,
+          "price": 43.2,
+          "low": 43.1,
+          "high": 43.3,
           "label": "بەرگریی 1H (Swing)",
           "role": "RESISTANCE"
         },
@@ -351,7 +351,7 @@
         "trendKu": "بەرەو سەرەوە ↗",
         "trendCode": "BULLISH",
         "rsi15": 50,
-        "atr1h": 0.38,
+        "atr1h": 0.4,
         "c15m": {
           "nameKu": "داتا بەس نییە",
           "simpleKu": "هێشتا داتای پێویست لەبەردەستدا نییە.",
@@ -359,40 +359,40 @@
           "bear": false
         },
         "c1h": {
-          "nameKu": "کاندڵی سەوزی بەهێز",
-          "simpleKu": "بازاڕ لەم کاندڵەدا دوودڵ و ئارام بوو؛ باشترە چاوەڕێی داخستنی کاندڵی دواتر بیت.",
+          "nameKu": "شکاندنی تیژی خوارەوە (Breakdown)",
+          "simpleKu": "کاندڵەکە بە توندی بۆ خوارەوە شکێنراوە؛ فرۆشیاران دەسەڵاتی تەواویان گرتووە.",
           "bull": false,
-          "bear": false
+          "bear": true
         }
       }
     },
     "weekly": {
       "zones": [
         {
-          "price": 43.04,
-          "low": 42.81,
-          "high": 43.27,
+          "price": 43.14,
+          "low": 42.91,
+          "high": 43.37,
           "label": "بەرگریی ڕۆژانە (1D Swing)",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.26,
-          "low": 42.03,
-          "high": 42.49,
+          "price": 42.35,
+          "low": 42.12,
+          "high": 42.58,
           "label": "PWH (لووتکەی هەفتەی پێشوو) (+2 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.1,
-          "low": 40.87,
-          "high": 41.33,
+          "price": 41.2,
+          "low": 40.97,
+          "high": 41.43,
           "label": "پاڵپشتیی ڕۆژانە (1D Swing)",
           "role": "SUPPORT"
         },
         {
-          "price": 40.48,
-          "low": 40.25,
-          "high": 40.71,
+          "price": 40.58,
+          "low": 40.35,
+          "high": 40.81,
           "label": "پاڵپشتیی ڕۆژانە (1D Swing)",
           "role": "SUPPORT"
         }
