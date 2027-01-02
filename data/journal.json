@@ -1,7 +1,7 @@
 {
   "date": "2027-01-02",
   "lastSpot": 42.26,
-  "lastChecked": "2027-01-02 05:28 (سلێمانی | V4.1)",
+  "lastChecked": "2027-01-02 06:16 (سلێمانی | V4.1)",
   "lastReportDate": "2026-12-30",
   "lastWeeklyReportDate": "",
   "scalpSignals": [],
@@ -295,7 +295,7 @@
     }
   ],
   "newsCache": {
-    "fetchedAt": 1798837471095,
+    "fetchedAt": 1798859793664,
     "events": [
       {
         "title": "President Trump Speaks",
@@ -314,7 +314,7 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2027-01-02 05:28",
+    "updatedAt": "2027-01-02 06:16",
     "basis": 0,
     "daily": {
       "zones": [
